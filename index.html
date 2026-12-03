@@ -43,12 +43,13 @@
   .c-gcode { background: var(--gcode); color: var(--navy); } .c-cam { background: var(--cam); color: #fff; }
   .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 40px; }
   .btn {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px; text-decoration: none;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-decoration: none;
     background: var(--navy); color: #fff; padding: 14px 18px; border-radius: 12px; font-weight: 700;
     border: 1px solid var(--navy); transition: transform .12s ease, box-shadow .12s ease;
   }
   .btn:hover, .btn:focus-visible { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(20,27,45,.3); }
-  .btn small { font-weight: 400; opacity: .8; }
+  .btn small { font-weight: 400; opacity: .85; font-size: .85rem; }
+  .btn.inline { display: inline-flex; flex-direction: row; align-items: center; }
   .btn.book { background: var(--yellow); color: var(--navy); border-color: var(--yellow); }
   section { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin-bottom: 24px; }
   h2 { margin: 0 0 12px; font-size: 1.5rem; }
@@ -61,7 +62,7 @@
           background: rgba(20,27,45,.82); display: grid; place-items: center; }
   .play::after { content: ""; border-left: 22px solid #fff; border-top: 14px solid transparent; border-bottom: 14px solid transparent; margin-left: 6px; }
   .player button:focus-visible .play { outline: 3px solid var(--yellow); outline-offset: 3px; }
-  .book-img { width: 100%; max-width: 240px; border-radius: 6px; box-shadow: 0 6px 18px rgba(20,27,45,.3); }
+  .book-img { width: 100%; max-width: 240px; height: auto; border-radius: 6px; box-shadow: 0 6px 18px rgba(20,27,45,.3); }
   .muted { color: var(--muted); }
   footer { padding: 16px 0 48px; font-size: .92rem; color: var(--muted); }
   footer p { margin: 6px 0; }
@@ -102,7 +103,7 @@
         <h2 id="watch">Start here: flat ≠ parallel</h2>
         <p>Our first short. Flatness checks shape only, with no datum. Parallelism checks shape and tilt against a datum, so a flat face that is tilted can still fail it.</p>
         <p class="muted">The player loads from YouTube only when you press play.</p>
-        <p><a class="btn" style="display:inline-flex" href="https://www.youtube.com/@printtopartshorts" rel="noopener">All shorts on YouTube</a></p>
+        <p><a class="btn inline" href="https://www.youtube.com/@printtopartshorts" rel="noopener">All shorts on YouTube</a></p>
       </div>
     </div>
   </section>
@@ -113,7 +114,7 @@
       <div>
         <h2 id="book">The Machinist GD&amp;T Handbook</h2>
         <p>By Rodolfo T. Silva. How to read, apply and inspect GD&amp;T on the shop floor. Every geometric characteristic symbol, shown on typical shop parts. Covers the ASME Y14.5-2018 standard (inch).</p>
-        <p><a class="btn book" style="display:inline-flex" href="https://www.amazon.com/dp/B0HTCNXJMV" rel="noopener">Get it on Amazon</a></p>
+        <p><a class="btn book inline" href="https://www.amazon.com/dp/B0HTCNXJMV" rel="noopener">Get it on Amazon</a></p>
       </div>
     </div>
   </section>
