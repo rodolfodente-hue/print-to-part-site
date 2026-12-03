@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Print to Part: shop-floor GD&amp;T, setup and G-code in under 45 seconds</title>
+<meta name="description" content="Short videos for machinists, CNC operators and students: shop-floor GD&amp;T, machine setup and G-code, each explained in under 45 seconds. New book: The Machinist GD&amp;T Handbook.">
+<meta property="og:title" content="Print to Part">
+<meta property="og:description" content="Shop-floor GD&amp;T, machine setup and G-code for machinists, each explained in under 45 seconds.">
+<meta property="og:image" content="assets/og-banner.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1F2A44">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>
+  :root {
+    --navy: #1F2A44; --panel: #141B2D; --bg: #E9EDF3; --grid: #DDE3EB; --ink: #1F2A44;
+    --muted: #4E5B72; --card: #FFFFFF; --line: #CDD5E0; --yellow: #FFD23F;
+    --gdt: #2D7FF9; --setup: #F28C28; --gcode: #2FB36D; --cam: #8E44AD;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0F1524; --grid: #18213A; --ink: #E9EDF3; --muted: #AFBACA; --card: #141B2D; --line: #26304A; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; color: var(--ink); line-height: 1.55;
+    font-family: Bahnschrift, "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg);
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 48px 0 24px; display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+  header img { width: 88px; height: 88px; border-radius: 18px; box-shadow: 0 2px 10px rgba(20,27,45,.25); }
+  h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1; margin: 0; letter-spacing: .01em; }
+  .tag { margin: 6px 0 0; color: var(--muted); font-size: 1.1rem; }
+  .intro { font-size: 1.15rem; max-width: 62ch; margin: 8px 0 20px; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 28px; padding: 0; list-style: none; }
+  .chips li { padding: 4px 14px; border-radius: 999px; font-weight: 700; font-size: .9rem; letter-spacing: .04em; }
+  .c-gdt { background: var(--gdt); color: #fff; } .c-setup { background: var(--setup); color: var(--navy); }
+  .c-gcode { background: var(--gcode); color: var(--navy); } .c-cam { background: var(--cam); color: #fff; }
+  .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 40px; }
+  .btn {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; text-decoration: none;
+    background: var(--navy); color: #fff; padding: 14px 18px; border-radius: 12px; font-weight: 700;
+    border: 1px solid var(--navy); transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .btn:hover, .btn:focus-visible { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(20,27,45,.3); }
+  .btn small { font-weight: 400; opacity: .8; }
+  .btn.book { background: var(--yellow); color: var(--navy); border-color: var(--yellow); }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin-bottom: 24px; }
+  h2 { margin: 0 0 12px; font-size: 1.5rem; }
+  .grid2 { display: grid; grid-template-columns: minmax(0, 300px) 1fr; gap: 24px; align-items: center; }
+  @media (max-width: 640px) { .grid2 { grid-template-columns: 1fr; } }
+  .player { position: relative; aspect-ratio: 9 / 16; width: 100%; max-width: 300px; border-radius: 12px; overflow: hidden; background: var(--panel); }
+  .player button { all: unset; cursor: pointer; position: absolute; inset: 0; display: block; }
+  .player img, .player iframe { width: 100%; height: 100%; object-fit: cover; border: 0; display: block; }
+  .play { position: absolute; left: 50%; top: 50%; width: 72px; height: 72px; margin: -36px 0 0 -36px; border-radius: 50%;
+          background: rgba(20,27,45,.82); display: grid; place-items: center; }
+  .play::after { content: ""; border-left: 22px solid #fff; border-top: 14px solid transparent; border-bottom: 14px solid transparent; margin-left: 6px; }
+  .player button:focus-visible .play { outline: 3px solid var(--yellow); outline-offset: 3px; }
+  .book-img { width: 100%; max-width: 240px; border-radius: 6px; box-shadow: 0 6px 18px rgba(20,27,45,.3); }
+  .muted { color: var(--muted); }
+  footer { padding: 16px 0 48px; font-size: .92rem; color: var(--muted); }
+  footer p { margin: 6px 0; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <img src="assets/logo.png" alt="Print to Part logo" width="88" height="88">
+    <div>
+      <h1>Print to Part</h1>
+      <p class="tag">Read the print. Set up the machine. Make the part right.</p>
+    </div>
+  </header>
+
+  <p class="intro">Short videos for machinists, CNC operators and students: shop-floor GD&amp;T, machine setup and G-code, each explained in under 45 seconds. New videos every Wednesday and Saturday.</p>
+  <ul class="chips" aria-label="Series">
+    <li class="c-gdt">GD&amp;T</li><li class="c-setup">SETUP</li><li class="c-gcode">G-CODE</li><li class="c-cam">CAM</li>
+  </ul>
+
+  <nav class="links" aria-label="Follow Print to Part">
+    <a class="btn" href="https://www.youtube.com/@printtopartshorts" rel="noopener">YouTube <small>@printtopartshorts</small></a>
+    <a class="btn" href="https://www.instagram.com/printtopartshorts/" rel="noopener">Instagram <small>@printtopartshorts</small></a>
+    <a class="btn" href="https://www.facebook.com/printtopartshorts" rel="noopener">Facebook <small>Print to Part</small></a>
+    <a class="btn" href="https://www.linkedin.com/company/printtopartshorts" rel="noopener">LinkedIn <small>Print to Part</small></a>
+    <a class="btn book" href="https://www.amazon.com/dp/B0HTCNXJMV" rel="noopener">The book <small>on Amazon</small></a>
+  </nav>
+
+  <section aria-labelledby="watch">
+    <div class="grid2">
+      <div class="player" id="player">
+        <button type="button" aria-label="Play: Flatness vs. parallelism (loads the YouTube player)">
+          <img src="assets/ptp-01-poster.jpg" alt="Print to Part host in a machine shop, title: Flat is not parallel" width="540" height="960">
+          <span class="play" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div>
+        <h2 id="watch">Start here: flat ≠ parallel</h2>
+        <p>Our first short. Flatness checks shape only, with no datum. Parallelism checks shape and tilt against a datum, so a flat face that is tilted can still fail it.</p>
+        <p class="muted">The player loads from YouTube only when you press play.</p>
+        <p><a class="btn" style="display:inline-flex" href="https://www.youtube.com/@printtopartshorts" rel="noopener">All shorts on YouTube</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="book">
+    <div class="grid2">
+      <img class="book-img" src="assets/book-cover.jpg" alt="Cover of The Machinist GD&amp;T Handbook by Rodolfo T. Silva" width="480" height="742">
+      <div>
+        <h2 id="book">The Machinist GD&amp;T Handbook</h2>
+        <p>By Rodolfo T. Silva. How to read, apply and inspect GD&amp;T on the shop floor. Every geometric characteristic symbol, shown on typical shop parts. Covers the ASME Y14.5-2018 standard (inch).</p>
+        <p><a class="btn book" style="display:inline-flex" href="https://www.amazon.com/dp/B0HTCNXJMV" rel="noopener">Get it on Amazon</a></p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>AI narration. The host is AI-generated.</p>
+    <p>Privacy: this site sets no cookies, runs no analytics and has no forms. YouTube's privacy-enhanced player loads only if you press play; links go to YouTube, Instagram, Facebook, LinkedIn and Amazon, which have their own policies.</p>
+    <p>© 2026 Print to Part</p>
+  </footer>
+</main>
+<script>
+  document.querySelector('#player button').addEventListener('click', function () {
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/Ugs2i9soVoE?autoplay=1&rel=0';
+    f.title = 'Print to Part: flatness vs. parallelism';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture';
+    f.allowFullscreen = true;
+    var p = document.getElementById('player'); p.innerHTML = ''; p.appendChild(f);
+  });
+</script>
+</body>
+</html>
