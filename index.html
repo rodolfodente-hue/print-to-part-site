@@ -53,6 +53,7 @@
   .btn.book { background: var(--yellow); color: var(--navy); border-color: var(--yellow); }
   section { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin-bottom: 24px; }
   h2 { margin: 0 0 12px; font-size: 1.5rem; }
+  h3 { margin: 0 0 10px; font-size: 1.2rem; }
   .grid2 { display: grid; grid-template-columns: minmax(0, 300px) 1fr; gap: 24px; align-items: center; }
   @media (max-width: 640px) { .grid2 { grid-template-columns: 1fr; } }
   .player { position: relative; aspect-ratio: 9 / 16; width: 100%; max-width: 300px; border-radius: 12px; overflow: hidden; background: var(--panel); }
@@ -106,14 +107,14 @@
   </ul>
 
   <nav class="links" aria-label="Follow Print to Part">
-    <a class="btn" href="videos.html">Videos <small>every short by category</small></a>
     <a class="btn" href="https://www.youtube.com/@printtopartshorts" rel="noopener">YouTube <small>@printtopartshorts</small></a>
     <a class="btn" href="https://www.instagram.com/printtopartshorts/" rel="noopener">Instagram <small>@printtopartshorts</small></a>
     <a class="btn" href="https://www.facebook.com/printtopartshorts" rel="noopener">Facebook <small>Print to Part</small></a>
     <a class="btn" href="https://www.linkedin.com/company/printtopartshorts" rel="noopener">LinkedIn <small>Print to Part</small></a>
   </nav>
 
-  <section aria-labelledby="watch">
+  <section aria-labelledby="videos">
+    <h2 id="videos">Videos</h2>
     <div class="grid2">
       <div class="player" id="player">
         <button type="button" aria-label="Play: Flatness vs. parallelism (loads the YouTube player)">
@@ -122,7 +123,7 @@
         </button>
       </div>
       <div>
-        <h2 id="watch">Start here: flat ≠ parallel</h2>
+        <h3>Start here: flat ≠ parallel</h3>
         <p>Our first short. Flatness checks shape only, with no datum. Parallelism checks shape and tilt against a datum, so a flat face that is tilted can still fail it.</p>
         <p class="muted">The player loads from YouTube only when you press play.</p>
         <p><a class="btn inline" href="videos.html">All shorts by category</a></p>
