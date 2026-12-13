@@ -66,6 +66,18 @@
   .muted { color: var(--muted); }
   footer { padding: 16px 0 48px; font-size: .92rem; color: var(--muted); }
   footer p { margin: 6px 0; }
+  .cta { display: grid; grid-template-columns: 120px 1fr; gap: 20px; align-items: center; text-decoration: none;
+         background: var(--card); border: 3px solid var(--yellow); border-radius: 16px; padding: 18px 20px; margin: 0 0 28px;
+         box-shadow: 0 4px 16px rgba(20,27,45,.18); transition: transform .12s ease, box-shadow .12s ease; }
+  .cta:hover, .cta:focus-visible { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(20,27,45,.28); }
+  .cta img { width: 120px; height: auto; border-radius: 4px; box-shadow: 0 4px 12px rgba(20,27,45,.3); }
+  .cta-text { display: flex; flex-direction: column; gap: 6px; }
+  .cta-kicker { font-weight: 700; font-size: 1.05rem; color: var(--muted); }
+  .cta-title { font-weight: 800; font-size: clamp(1.4rem, 4vw, 1.9rem); line-height: 1.15; }
+  .cta-body { font-size: .98rem; }
+  .cta-btn { align-self: flex-start; margin-top: 4px; background: var(--yellow); color: var(--navy); font-weight: 800;
+             padding: 10px 18px; border-radius: 10px; }
+  @media (max-width: 520px) { .cta { grid-template-columns: 84px 1fr; gap: 14px; } .cta img { width: 84px; } .cta-body { display: none; } }
 </style>
 </head>
 <body>
@@ -78,6 +90,16 @@
     </div>
   </header>
 
+  <a class="cta" href="https://www.amazon.com/dp/B0HTCNXJMV" rel="noopener" aria-labelledby="book">
+    <img src="assets/book-cover.jpg" alt="Cover of The Machinist GD&amp;T Handbook by Rodolfo T. Silva" width="480" height="742">
+    <span class="cta-text">
+      <span class="cta-kicker">Stop guessing at GD&amp;T callouts.</span>
+      <span class="cta-title" id="book">The Machinist GD&amp;T Handbook</span>
+      <span class="cta-body">By Rodolfo T. Silva. How to read, apply and inspect GD&amp;T on the shop floor. Every geometric characteristic symbol, shown on typical shop parts. Covers the ASME Y14.5-2018 standard (inch).</span>
+      <span class="cta-btn">Get the book on Amazon &rarr;</span>
+    </span>
+  </a>
+
   <p class="intro">Short videos for machinists, CNC operators and students: shop-floor GD&amp;T, machine setup and G-code, each explained in under 45 seconds. New videos every Wednesday and Saturday.</p>
   <ul class="chips" aria-label="Series">
     <li class="c-gdt">GD&amp;T</li><li class="c-setup">SETUP</li><li class="c-gcode">G-CODE</li><li class="c-cam">CAM</li>
@@ -89,7 +111,6 @@
     <a class="btn" href="https://www.instagram.com/printtopartshorts/" rel="noopener">Instagram <small>@printtopartshorts</small></a>
     <a class="btn" href="https://www.facebook.com/printtopartshorts" rel="noopener">Facebook <small>Print to Part</small></a>
     <a class="btn" href="https://www.linkedin.com/company/printtopartshorts" rel="noopener">LinkedIn <small>Print to Part</small></a>
-    <a class="btn book" href="https://www.amazon.com/dp/B0HTCNXJMV" rel="noopener">The book <small>on Amazon</small></a>
   </nav>
 
   <section aria-labelledby="watch">
@@ -105,17 +126,6 @@
         <p>Our first short. Flatness checks shape only, with no datum. Parallelism checks shape and tilt against a datum, so a flat face that is tilted can still fail it.</p>
         <p class="muted">The player loads from YouTube only when you press play.</p>
         <p><a class="btn inline" href="videos.html">All shorts by category</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section aria-labelledby="book">
-    <div class="grid2">
-      <img class="book-img" src="assets/book-cover.jpg" alt="Cover of The Machinist GD&amp;T Handbook by Rodolfo T. Silva" width="480" height="742">
-      <div>
-        <h2 id="book">The Machinist GD&amp;T Handbook</h2>
-        <p>By Rodolfo T. Silva. How to read, apply and inspect GD&amp;T on the shop floor. Every geometric characteristic symbol, shown on typical shop parts. Covers the ASME Y14.5-2018 standard (inch).</p>
-        <p><a class="btn book inline" href="https://www.amazon.com/dp/B0HTCNXJMV" rel="noopener">Get it on Amazon</a></p>
       </div>
     </div>
   </section>
