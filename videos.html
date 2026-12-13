@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Videos: Print to Part shorts by category</title>
+<meta name="description" content="Every Print to Part short by category: GD&amp;T, machine setup, G-code, CAM, Shop Cards and Shop Floor 3D. Each one under 45 seconds.">
+<meta property="og:title" content="Print to Part">
+<meta property="og:description" content="Shop-floor GD&amp;T, machine setup and G-code for machinists, each explained in under 45 seconds.">
+<meta property="og:image" content="assets/og-banner.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1F2A44">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>
+  :root {
+    --navy: #1F2A44; --panel: #141B2D; --bg: #E9EDF3; --grid: #DDE3EB; --ink: #1F2A44;
+    --muted: #4E5B72; --card: #FFFFFF; --line: #CDD5E0; --yellow: #FFD23F;
+    --gdt: #2D7FF9; --setup: #F28C28; --gcode: #2FB36D; --cam: #8E44AD;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0F1524; --grid: #18213A; --ink: #E9EDF3; --muted: #AFBACA; --card: #141B2D; --line: #26304A; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; color: var(--ink); line-height: 1.55;
+    font-family: Bahnschrift, "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg);
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 48px 0 24px; display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+  header img { width: 88px; height: 88px; border-radius: 18px; box-shadow: 0 2px 10px rgba(20,27,45,.25); }
+  h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1; margin: 0; letter-spacing: .01em; }
+  .tag { margin: 6px 0 0; color: var(--muted); font-size: 1.1rem; }
+  .intro { font-size: 1.15rem; max-width: 62ch; margin: 8px 0 20px; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 28px; padding: 0; list-style: none; }
+  .chips li { padding: 4px 14px; border-radius: 999px; font-weight: 700; font-size: .9rem; letter-spacing: .04em; }
+  .c-gdt { background: var(--gdt); color: #fff; } .c-setup { background: var(--setup); color: var(--navy); }
+  .c-gcode { background: var(--gcode); color: var(--navy); } .c-cam { background: var(--cam); color: #fff; }
+  .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 40px; }
+  .btn {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-decoration: none;
+    background: var(--navy); color: #fff; padding: 14px 18px; border-radius: 12px; font-weight: 700;
+    border: 1px solid var(--navy); transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .btn:hover, .btn:focus-visible { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(20,27,45,.3); }
+  .btn small { font-weight: 400; opacity: .85; font-size: .85rem; }
+  .btn.inline { display: inline-flex; flex-direction: row; align-items: center; }
+  .btn.book { background: var(--yellow); color: var(--navy); border-color: var(--yellow); }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin-bottom: 24px; }
+  h2 { margin: 0 0 12px; font-size: 1.5rem; }
+  .grid2 { display: grid; grid-template-columns: minmax(0, 300px) 1fr; gap: 24px; align-items: center; }
+  @media (max-width: 640px) { .grid2 { grid-template-columns: 1fr; } }
+  .player { position: relative; aspect-ratio: 9 / 16; width: 100%; max-width: 300px; border-radius: 12px; overflow: hidden; background: var(--panel); }
+  .player button { all: unset; cursor: pointer; position: absolute; inset: 0; display: block; }
+  .player img, .player iframe { width: 100%; height: 100%; object-fit: cover; border: 0; display: block; }
+  .play { position: absolute; left: 50%; top: 50%; width: 72px; height: 72px; margin: -36px 0 0 -36px; border-radius: 50%;
+          background: rgba(20,27,45,.82); display: grid; place-items: center; }
+  .play::after { content: ""; border-left: 22px solid #fff; border-top: 14px solid transparent; border-bottom: 14px solid transparent; margin-left: 6px; }
+  .player button:focus-visible .play { outline: 3px solid var(--yellow); outline-offset: 3px; }
+  .book-img { width: 100%; max-width: 240px; height: auto; border-radius: 6px; box-shadow: 0 6px 18px rgba(20,27,45,.3); }
+  .muted { color: var(--muted); }
+  footer { padding: 16px 0 48px; font-size: .92rem; color: var(--muted); }
+  footer p { margin: 6px 0; }
+
+  :root { --cards: #FFD23F; --three: #19A7B8; }
+  .c-cards { background: var(--cards); color: var(--navy); } .c-3d { background: var(--three); color: var(--navy); }
+  .top { display: flex; gap: 12px; align-items: center; padding: 28px 0 8px; }
+  .top img { width: 48px; height: 48px; border-radius: 10px; }
+  .top a { text-decoration: none; font-weight: 700; font-size: 1.3rem; }
+  .cats a { text-decoration: none; }
+  .cat h2 { display: flex; align-items: center; gap: 10px; }
+  .cat h2 span { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+  .vids { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; margin-top: 12px; }
+  .vid { margin: 0; }
+  .vid .player { max-width: none; }
+  .vid figcaption { font-size: .92rem; line-height: 1.3; margin-top: 6px; }
+  .vid .play { width: 48px; height: 48px; margin: -24px 0 0 -24px; }
+  .vid .play::after { border-left-width: 15px; border-top-width: 9px; border-bottom-width: 9px; margin-left: 4px; }
+  .noposter { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; padding: 10px; text-align: center; font-weight: 700; }
+  .soon { color: var(--muted); }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><img src="assets/logo.png" alt="" width="48" height="48"><a href="./">Print to Part</a></div>
+  <h1>Videos</h1>
+  <p class="intro">Every short by category, each under 45 seconds. New ones are added every week.</p>
+  <ul class="chips cats" aria-label="Categories"><li class="c-gdt"><a href="#gdt">GD&amp;T</a></li><li class="c-setup"><a href="#setup">Machine Setup</a></li><li class="c-cards"><a href="#cards">Shop Cards</a></li><li class="c-3d"><a href="#3d">Shop Floor 3D</a></li></ul>
+
+  <section class="cat" aria-labelledby="gdt">
+    <h2 id="gdt"><span class="c-gdt" aria-hidden="true"></span>GD&amp;T</h2>
+    <p class="muted">Read the callout: what each symbol controls and how it is checked.</p>
+    <div class="vids">
+      <figure class="vid" data-air="2026-11-29T01:45:33Z" hidden><div class="player"><button type="button" data-yt="Ugs2i9soVoE" aria-label="Play: Flatness vs Parallelism: Not the Same Callout (loads the YouTube player)"><img src="assets/posters/PTP-01.jpg" alt="" width="270" height="480" loading="lazy"><span class="play" aria-hidden="true"></span></button></div><figcaption>Flatness vs Parallelism: Not the Same Callout</figcaption></figure>
+      <figure class="vid" data-air="2026-12-03T23:00:03Z" hidden><div class="player"><button type="button" data-yt="8qtAOJDp6f4" aria-label="Play: Find Any GD&amp;T Symbol Fast: How This Handbook Works (loads the YouTube player)"><img src="assets/posters/BOOK-01.jpg" alt="" width="270" height="480" loading="lazy"><span class="play" aria-hidden="true"></span></button></div><figcaption>Find Any GD&amp;T Symbol Fast: How This Handbook Works</figcaption></figure>
+    </div>
+    <p class="soon" hidden>New videos in this category are coming soon.</p>
+  </section>
+
+  <section class="cat" aria-labelledby="setup">
+    <h2 id="setup"><span class="c-setup" aria-hidden="true"></span>Machine Setup</h2>
+    <p class="muted">Indicating, zeroing and holding the part before the first cut.</p>
+    <div class="vids">
+      <figure class="vid" data-air="2026-12-09T23:00:09Z" hidden><div class="player"><button type="button" data-yt="7lQHz0sDpco" aria-label="Play: Edge Finder Zero: Don&#x27;t Forget the Tip Radius (loads the YouTube player)"><img src="assets/posters/PTP-02.jpg" alt="" width="270" height="480" loading="lazy"><span class="play" aria-hidden="true"></span></button></div><figcaption>Edge Finder Zero: Don&#x27;t Forget the Tip Radius</figcaption></figure>
+    </div>
+    <p class="soon" hidden>New videos in this category are coming soon.</p>
+  </section>
+
+  <section class="cat" aria-labelledby="cards">
+    <h2 id="cards"><span class="c-cards" aria-hidden="true"></span>Shop Cards</h2>
+    <p class="muted">Quick reference cards: one idea per card.</p>
+    <div class="vids">
+      <figure class="vid" data-air="2026-12-07T23:00:39Z" hidden><div class="player"><button type="button" data-yt="HebXe3qCEEc" aria-label="Play: 12 GD&amp;T Symbols, 5 Families: Which Need a Datum? (loads the YouTube player)"><img src="assets/posters/SC-01.jpg" alt="" width="270" height="480" loading="lazy"><span class="play" aria-hidden="true"></span></button></div><figcaption>12 GD&amp;T Symbols, 5 Families: Which Need a Datum?</figcaption></figure>
+    </div>
+    <p class="soon" hidden>New videos in this category are coming soon.</p>
+  </section>
+
+  <section class="cat" aria-labelledby="3d">
+    <h2 id="3d"><span class="c-3d" aria-hidden="true"></span>Shop Floor 3D</h2>
+    <p class="muted">Setups shown in 3D, step by step.</p>
+    <div class="vids">
+      <figure class="vid" data-air="2026-12-11T23:00:13Z" hidden><div class="player"><button type="button" data-yt="BAqpmpPsIoo" aria-label="Play: Indicate the Fixed Jaw, Not the Moving One (3D) (loads the YouTube player)"><img src="assets/posters/SF-01.jpg" alt="" width="270" height="480" loading="lazy"><span class="play" aria-hidden="true"></span></button></div><figcaption>Indicate the Fixed Jaw, Not the Moving One (3D)</figcaption></figure>
+    </div>
+    <p class="soon" hidden>New videos in this category are coming soon.</p>
+  </section>
+
+  <footer>
+    <p>Contact: <a href="mailto:hello@printtopart.net">hello@printtopart.net</a></p>
+    <p>AI narration. The host is AI-generated.</p>
+    <p>Privacy: this site sets no cookies, runs no analytics and has no forms. YouTube's privacy-enhanced player loads only if you press play; links go to YouTube, Instagram, Facebook, LinkedIn and Amazon, which have their own policies. Email sent to hello@ is forwarded by Cloudflare Email Routing.</p>
+    <p>© 2026 Print to Part</p>
+  </footer>
+</main>
+<script>
+  (function () {
+    var now = Date.now();
+    document.querySelectorAll('section.cat').forEach(function (s) {
+      var shown = 0;
+      s.querySelectorAll('.vid').forEach(function (f) {
+        f.hidden = false; shown++;
+      });
+      var list = Array.prototype.slice.call(s.querySelectorAll('.vid:not([hidden])'));
+      var box = s.querySelector('.vids');
+      list.reverse().forEach(function (f) { box.appendChild(f); });   // newest first
+      if (!shown) s.querySelector('.soon').hidden = false;
+    });
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-yt]');
+      if (!b) return;
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0';
+      f.title = b.getAttribute('aria-label').replace(' (loads the YouTube player)', '').replace('Play: ', '');
+      f.allow = 'autoplay; encrypted-media; picture-in-picture';
+      f.allowFullscreen = true;
+      var p = b.parentNode; p.innerHTML = ''; p.appendChild(f);
+    });
+  })();
+</script>
+</body>
+</html>
