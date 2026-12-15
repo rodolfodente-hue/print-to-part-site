@@ -41,7 +41,10 @@
   .chips li { padding: 4px 14px; border-radius: 999px; font-weight: 700; font-size: .9rem; letter-spacing: .04em; }
   .c-gdt { background: var(--gdt); color: #fff; } .c-setup { background: var(--setup); color: var(--navy); }
   .c-gcode { background: var(--gcode); color: var(--navy); } .c-cam { background: var(--cam); color: #fff; }
-  .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 40px; }
+  .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 40px; }
+  .btn.soc { flex-direction: row; align-items: center; gap: 14px; }
+  .btn.soc svg { width: 28px; height: 28px; flex: none; fill: currentColor; }
+  .btn.soc span { display: flex; flex-direction: column; gap: 2px; }
   .btn {
     display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-decoration: none;
     background: var(--navy); color: #fff; padding: 14px 18px; border-radius: 12px; font-weight: 700;
@@ -53,6 +56,7 @@
   .btn.book { background: var(--yellow); color: var(--navy); border-color: var(--yellow); }
   section { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin-bottom: 24px; }
   h2 { margin: 0 0 12px; font-size: 1.5rem; }
+  h3 { margin: 0 0 10px; font-size: 1.2rem; }
   .grid2 { display: grid; grid-template-columns: minmax(0, 300px) 1fr; gap: 24px; align-items: center; }
   @media (max-width: 640px) { .grid2 { grid-template-columns: 1fr; } }
   .player { position: relative; aspect-ratio: 9 / 16; width: 100%; max-width: 300px; border-radius: 12px; overflow: hidden; background: var(--panel); }
@@ -67,6 +71,18 @@
   footer { padding: 16px 0 48px; font-size: .92rem; color: var(--muted); }
   footer p { margin: 6px 0; }
   footer .ai { font-size: .78rem; opacity: .8; }
+  .cta { display: grid; grid-template-columns: 120px 1fr; gap: 20px; align-items: center; text-decoration: none;
+         background: var(--card); border: 3px solid var(--yellow); border-radius: 16px; padding: 18px 20px; margin: 0 0 28px;
+         box-shadow: 0 4px 16px rgba(20,27,45,.18); transition: transform .12s ease, box-shadow .12s ease; }
+  .cta:hover, .cta:focus-visible { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(20,27,45,.28); }
+  .cta img { width: 120px; height: auto; border-radius: 4px; box-shadow: 0 4px 12px rgba(20,27,45,.3); }
+  .cta-text { display: flex; flex-direction: column; gap: 6px; }
+  .cta-kicker { font-weight: 700; font-size: 1.05rem; color: var(--muted); }
+  .cta-title { font-weight: 800; font-size: clamp(1.4rem, 4vw, 1.9rem); line-height: 1.15; }
+  .cta-body { font-size: .98rem; }
+  .cta-btn { align-self: flex-start; margin-top: 4px; background: var(--yellow); color: var(--navy); font-weight: 800;
+             padding: 10px 18px; border-radius: 10px; }
+  @media (max-width: 520px) { .cta { grid-template-columns: 84px 1fr; gap: 14px; } .cta img { width: 84px; } .cta-body { display: none; } }
 
   :root { --cards: #FFD23F; --three: #19A7B8; }
   .c-cards { background: var(--cards); color: var(--navy); } .c-3d { background: var(--three); color: var(--navy); }
@@ -117,6 +133,7 @@
     <p class="muted">Quick reference cards: one idea per card.</p>
     <div class="vids">
       <figure class="vid" data-air="2026-12-07T23:00:39Z" hidden><div class="player"><button type="button" data-yt="HebXe3qCEEc" aria-label="Play: 12 GD&amp;T Symbols, 5 Families: Which Need a Datum? (loads the YouTube player)"><img src="assets/posters/SC-01.jpg" alt="" width="270" height="480" loading="lazy"><span class="play" aria-hidden="true"></span></button></div><figcaption>12 GD&amp;T Symbols, 5 Families: Which Need a Datum?</figcaption></figure>
+      <figure class="vid" data-air="2026-12-14T23:00:25Z" hidden><div class="player"><button type="button" data-yt="9-XA3UDkGQY" aria-label="Play: MMC vs LMC on a Pin and a Hole: Save This (loads the YouTube player)"><img src="assets/posters/SC-02.jpg" alt="" width="270" height="480" loading="lazy"><span class="play" aria-hidden="true"></span></button></div><figcaption>MMC vs LMC on a Pin and a Hole: Save This</figcaption></figure>
     </div>
     <p class="soon" hidden>New videos in this category are coming soon.</p>
   </section>
