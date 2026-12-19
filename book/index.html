@@ -143,6 +143,15 @@
   .vidbox .player { max-width: 200px; margin-bottom: 10px; }
   .vidbox .play { width: 56px; height: 56px; margin: -28px 0 0 -28px; }
   .vidbox .play::after { border-left-width: 18px; border-top-width: 11px; border-bottom-width: 11px; margin-left: 5px; }
+  .soctiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0 0; }
+  @media (max-width: 640px) { .soctiles { grid-template-columns: repeat(2, 1fr); } }
+  .soctiles a { display: flex; gap: 12px; align-items: center; text-decoration: none; background: var(--navy); color: #fff;
+                border-radius: 12px; padding: 11px 14px; transition: transform .12s ease, box-shadow .12s ease; }
+  .soctiles a:hover, .soctiles a:focus-visible { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(20,27,45,.3); }
+  .soctiles svg { width: 24px; height: 24px; flex: none; fill: currentColor; }
+  .soctiles span { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+  .soctiles small { font-size: .78rem; opacity: .8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .soctiles ~ footer .social { display: none; }
   .social { display: flex; gap: 10px; margin: 0 0 14px; }
   .social a { width: 38px; height: 38px; border-radius: 10px; background: var(--navy); color: #fff; display: grid; place-items: center; }
   .social a:hover { background: var(--gdt); }
@@ -178,13 +187,30 @@
   .short { display: grid; grid-template-columns: 180px 1fr; gap: 18px; align-items: center; }
   .short .player { max-width: 180px; } .short .play { width: 52px; height: 52px; margin: -26px 0 0 -26px; }
   @media (max-width: 520px) { .bookbox, .short { grid-template-columns: 1fr; } }
-  .hero { display: grid; grid-template-columns: 220px 1fr; gap: 26px; align-items: center; }
+  .hero { display: grid; grid-template-columns: 220px 1fr; gap: 26px; align-items: center; margin-bottom: 24px; }
   .hero img { width: 100%; max-width: 220px; height: auto; border-radius: 6px; box-shadow: 0 6px 18px rgba(20,27,45,.3); }
   @media (max-width: 620px) { .hero { grid-template-columns: 1fr; } }
   .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
   .cards a { display: block; text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
   .cards a b { display: block; font-size: 1.05rem; margin-bottom: 4px; }
   .cards a span { color: var(--muted); font-size: .93rem; }
+  .topbuy { display: flex; gap: 14px; align-items: center; background: var(--card); border: 2px solid var(--yellow); border-radius: 12px; padding: 10px 14px; margin: 0 0 24px; }
+  .topbuy img { width: 46px; height: auto; border-radius: 3px; box-shadow: 0 2px 8px rgba(20,27,45,.3); }
+  .topbuy div { flex: 1; } .topbuy p { margin: 0; } .topbuy .disclose { font-size: .72rem; margin-top: 2px; }
+  .buy.sm { font-size: 1rem; padding: 10px 18px; white-space: nowrap; display: inline-block; }
+  @media (max-width: 560px) { .topbuy { flex-wrap: wrap; } .topbuy .buy { width: 100%; text-align: center; } }
+  .bookbox .buy { margin-top: 4px; }
+  .endbuy { text-align: center; border: 3px solid var(--yellow); } .endbuy p { margin-left: auto; margin-right: auto; }
+  .chapters { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0 0 12px; }
+  .chapters li { background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-weight: 600; font-size: .93rem; }
+  .stickybuy { display: none; }
+  @media (max-width: 640px) {
+    .stickybuy { display: block; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 50; text-align: center; text-decoration: none;
+                 background: var(--yellow); color: var(--navy); font-weight: 800; padding: 14px; border-radius: 12px;
+                 box-shadow: 0 6px 20px rgba(20,27,45,.35); transform: translateY(140%); transition: transform .2s ease; }
+    .stickybuy.on { transform: none; }
+    body { padding-bottom: 80px; }
+  }
 </style>
 <!-- Meta Pixel (D-146): page views + Amazon link clicks; copied to every page by the site generators -->
 <script>
@@ -207,13 +233,10 @@ document.addEventListener('click', function (e) {
 <img src="/assets/book-cover.jpg" alt="Cover of The Machinist GD&amp;T Handbook by Rodolfo T. Silva" width="480" height="742">
 <div>
 <h1>The Machinist GD&amp;T Handbook</h1>
-<p class="lede"><b>How to read, apply and inspect GD&amp;T on the shop floor.</b> Every geometric control on a typical shop part: what the callout means, and how to check it with a surface plate, indicators, gauges or a CMM.</p>
-<p>By Rodolfo T. Silva · Based on ASME Y14.5-2018 · Inch units · 144 pages, full color</p>
-<div class="btnrow">
-<a class="btn small kindle" href="https://link.amazon/B004DdERd" rel="sponsored noopener">Kindle</a>
-<a class="btn small paperback" href="https://link.amazon/B004DdERd" rel="sponsored noopener">Paperback</a>
-<a class="btn small hardcover" href="https://link.amazon/B004DdERd" rel="sponsored noopener">Hardcover</a>
-</div>
+<p class="lede">Read every GD&amp;T symbol on a print, then check it on the part with a surface plate, indicators, gauges or a CMM.</p>
+<p class="facts">144 pages · Full color · ASME Y14.5-2018 · Inch</p>
+<a class="buy" href="https://link.amazon/B004DdERd" rel="sponsored noopener">Get the book on Amazon</a>
+<p class="formats">Kindle, paperback or hardcover</p>
 <p class="disclose">As an Amazon Associate I earn from qualifying purchases.</p>
 </div>
 </div>
@@ -221,9 +244,9 @@ document.addEventListener('click', function (e) {
 <section aria-labelledby="how">
 <h2 id="how">Every symbol, the same two pages</h2>
 <ul>
-<li><b>READ IT</b> (left page): the symbol and a one-line definition; what it controls and what it doesn't; the callout on a typical shop part with numbered notes; the tolerance zone drawn large.</li>
-<li><b>CHECK IT</b> (right page): the tools and the setup on the same part; numbered steps; <b>PASS · RECORD · BEFORE YOU REJECT</b>; watch-outs and look-alikes not to confuse.</li>
-<li><b>WORK IT OUT</b>: topics with a calculation (position, bonus) add the formula, a worked example and a problem to try, with the answer.</li>
+<li><b>READ IT:</b> the callout on a typical shop part, and the tolerance zone drawn large.</li>
+<li><b>CHECK IT:</b> the setup, numbered steps, and what passes.</li>
+<li><b>WORK IT OUT:</b> formula and worked example where there is math (position, bonus).</li>
 </ul>
 <p class="src">Two pages from the flatness spread, pp. 38–39:</p>
 <figure class="fig"><img src="/assets/gdt/fig-flatness-callout-v2.png" alt="READ IT: bracket drawing with a .003 flatness callout on the bottom face" width="1000" loading="lazy"><figcaption>READ IT: the callout on a typical shop part, with numbered notes.</figcaption></figure>
@@ -232,44 +255,31 @@ document.addEventListener('click', function (e) {
 
 <section aria-labelledby="inside">
 <h2 id="inside">What is inside</h2>
-<ol>
-<li><b>Fundamentals:</b> reading a drawing, basic dimensions and tolerance zones, the feature control frame, features of size, Rule #1, MMC/LMC/RFS, bonus tolerance, virtual condition, datums and the datum reference frame, MMB/LMB/RMB, datum targets, modifiers, composite frames.</li>
-<li><b>Form:</b> straightness, flatness, circularity, cylindricity.</li>
-<li><b>Orientation:</b> parallelism, perpendicularity, angularity, orientation of holes and pins.</li>
-<li><b>Location:</b> position basics, position at MMC and LMC, hole patterns and composite position, projected tolerance zone, coaxial features.</li>
-<li><b>Profile:</b> line, surface, unequal and dynamic profile, coplanar surfaces.</li>
-<li><b>Runout:</b> circular and total.</li>
-<li><b>Legacy (pre-2018):</b> concentricity and symmetry, for older drawings.</li>
-<li><b>Shop inspection:</b> surface plate, dial and test indicators, setting up datums, functional gauges, pins and gauge blocks, V-blocks and centers, CMM basics, recording accept/reject.</li>
-<li><b>Worked parts:</b> mounting bracket, drive shaft, bearing housing, base plate.</li>
-<li><b>Tables and index:</b> position conversion, bonus and virtual condition tables, fastener formulas, a "which control?" chart, look-alike controls, 2009 → 2018 changes, glossary, reading checklist, inspection record sheets.</li>
-</ol>
-</section>
-
-<section aria-labelledby="who">
-<h2 id="who">Who it is for</h2>
-<p>Machinists, CNC operators and programmers, quality inspectors, apprentices and technical students who need to read a print and check a part, not study the standard line by line.</p>
+<ul class="chapters"><li>Fundamentals</li><li>Form</li><li>Orientation</li><li>Location</li><li>Profile</li><li>Runout</li><li>Legacy (pre-2018)</li><li>Shop inspection</li><li>Worked parts</li><li>Tables and index</li></ul>
+<p>For machinists, CNC operators and programmers, inspectors, apprentices and students.</p>
 </section>
 
 <section aria-labelledby="free">
 <h2 id="free">Try it first: free guides from the book</h2>
-<div class="cards"><a href="/gdt/flatness-vs-parallelism/"><b>Flatness vs parallelism</b><span>Same zone shape, one big difference: the datum. With both shop checks.</span></a><a href="/gdt/datum-reference-frame/"><b>Datum reference frame (3-2-1)</b><span>Datums A, B, C, six degrees of freedom, and why the order is the setup.</span></a><a href="/gdt/mmc-vs-lmc-bonus-tolerance/"><b>MMC vs LMC and bonus tolerance</b><span>Smallest hole, largest pin: MMC, LMC, RFS and the bonus worked out.</span></a><a href="/gdt/feature-control-frame/"><b>How to read a feature control frame</b><span>Left to right: what, how much, at what size, from where.</span></a><a href="/gdt/concentricity/"><b>Concentricity (removed in 2018)</b><span>Gone from Y14.5-2018. What it meant, and what replaces it.</span></a><a href="/gdt/"><b>GD&amp;T symbols chart</b><span>The 12 characteristics in five families, from the book's quick reference.</span></a></div>
-</section>
-
-<section aria-labelledby="author">
-<h2 id="author">About the author</h2>
-<p><b>Rodolfo T. Silva</b> is a mechanical engineer (B.S. Mechanical Engineering; M.S. Engineering Management, Design and Manufacturing). He wrote the handbook after seeing in machinist training how hard GD&amp;T callouts are to read and check on the shop floor, and makes the Print to Part shorts on GD&amp;T, machine setup and G-code. More at <a href="https://rodolfosilva.engineer" rel="noopener">rodolfosilva.engineer</a>.</p>
+<ul class="list"><li><a href="/gdt/flatness-vs-parallelism/">Flatness vs parallelism</a></li><li><a href="/gdt/datum-reference-frame/">Datum reference frame (3-2-1)</a></li><li><a href="/gdt/mmc-vs-lmc-bonus-tolerance/">MMC vs LMC and bonus tolerance</a></li><li><a href="/gdt/feature-control-frame/">How to read a feature control frame</a></li><li><a href="/gdt/concentricity/">Concentricity (removed in 2018)</a></li><li><a href="/gdt/">GD&amp;T symbols chart</a></li></ul>
 </section>
 
 <section aria-labelledby="vid">
 <h2 id="vid">How the handbook works, in one short</h2>
 <div class="short"><div class="player"><button type="button" data-yt="8qtAOJDp6f4" aria-label="Play: Find Any GD&amp;T Symbol Fast: How This Handbook Works (loads the YouTube player)"><img src="/assets/posters/BOOK-01.jpg" alt="" width="270" height="480" loading="lazy"><span class="play" aria-hidden="true"></span></button></div><div><h3>Find Any GD&amp;T Symbol Fast: How This Handbook Works</h3><p>How the handbook is laid out, and how to find any symbol fast.</p></div></div>
+</section>
+
+<section class="endbuy" aria-label="Get the book">
+<a class="buy" href="https://link.amazon/B004DdERd" rel="sponsored noopener">Get the book on Amazon</a>
+<p class="formats">Kindle, paperback or hardcover · <a href="/gdt/">Free guides first</a></p>
+<p class="disclose">As an Amazon Associate I earn from qualifying purchases.</p>
 <p>Have the book? An honest review on Amazon helps other machinists find it.</p>
 </section>
 
-<p class="src">Not affiliated with or endorsed by ASME.</p>
+<p class="src">By <a href="https://rodolfosilva.engineer" rel="noopener">Rodolfo T. Silva</a>, mechanical engineer (B.S. Mechanical Engineering; M.S. Engineering Management, Design and Manufacturing). Not affiliated with or endorsed by ASME.</p>
 
 </article>
+<a class="stickybuy" href="https://link.amazon/B004DdERd" rel="sponsored noopener">Get the book on Amazon</a>
 <footer>
     <div class="social" aria-label="Follow Print to Part"><a href="https://www.youtube.com/@printtopartshorts" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.instagram.com/printtopartshorts/" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a href="https://www.tiktok.com/@printtopartshorts" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a><a href="https://www.threads.com/@printtopartshorts" rel="noopener" aria-label="Threads" title="Threads"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg></a><a href="https://www.facebook.com/printtopartshorts" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a><a href="https://www.linkedin.com/company/printtopartshorts" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></div>
     <p>Contact: <a href="mailto:hello@printtopart.net">hello@printtopart.net</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
@@ -278,6 +288,11 @@ document.addEventListener('click', function (e) {
   </footer>
 </main>
 <script>
+  (function () {  /* D-147: phone buy bar, shown once the reader scrolls past the first screen */
+    var s = document.querySelector('.stickybuy'); if (!s) return;
+    var f = function () { s.classList.toggle('on', window.scrollY > 500); };
+    window.addEventListener('scroll', f, { passive: true }); f();
+  })();
   document.addEventListener('click', function (e) {
     var b = e.target.closest('button[data-yt]');
     if (!b) return;
