@@ -27,13 +27,24 @@
   a{color:var(--link);}
   .back{display:inline-block;margin-bottom:18px;font-size:.95rem;}
 </style>
+<!-- Meta Pixel (D-146): page views + Amazon link clicks; copied to every page by the site generators -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1671306895008628');
+fbq('track', 'PageView');
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href*="amazon"]');
+  if (a) fbq('trackCustom', 'AmazonClick', { page: location.pathname });
+});
+</script>
+<!-- End Meta Pixel -->
 </head>
 <body>
 <main>
   <a class="back" href="/">&larr; Print to Part</a>
   <div class="card">
     <h1>Privacy Policy</h1>
-    <p class="muted">Last updated: 13 December 2026</p>
+    <p class="muted">Last updated: 19 December 2026</p>
 
     <p>This policy covers the <strong>printtopart.net</strong> website and the
     <strong>Print to Part uploader</strong> application (the tool used by the owner
@@ -41,9 +52,18 @@
     videos through the YouTube Data API).</p>
 
     <h2>The website</h2>
-    <p>printtopart.net is a small informational site (a home page and a Videos page). It sets no cookies, runs no
-    analytics, and has no forms or sign-in. It does not collect any personal
-    information from visitors. YouTube videos embedded on the site load only after
+    <p>printtopart.net is a small informational site (a home page and a Videos page). It has no forms or sign-in.
+    It uses the <strong>Meta Pixel</strong>, a tool from Meta Platforms (the company
+    behind Facebook and Instagram), to measure visits from our ads and posts and to
+    show our ads to people who visited. The pixel records which pages you view and
+    when you click a link to Amazon, together with technical data your browser sends
+    (such as IP address and browser type), and Meta may set a cookie
+    (<code>_fbp</code>) to recognize your browser. Meta processes this data under its own
+    <a href="https://www.facebook.com/privacy/policy/">privacy policy</a>; you can
+    control ads based on your activity in your
+    <a href="https://accountscenter.facebook.com/ad_preferences">Meta ad preferences</a>
+    or by blocking cookies in your browser. We do not receive your name or contact
+    details from the pixel. YouTube videos embedded on the site load only after
     you click play, using YouTube's privacy-enhanced (<code>youtube-nocookie</code>)
     mode; once you play a video, YouTube's own
     <a href="https://policies.google.com/privacy">privacy policy</a> applies.
