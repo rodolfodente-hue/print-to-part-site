@@ -2,7 +2,7 @@
 
 Next action: rebuild and push the Videos page with print-to-part's weekly stats (its task T4), next on 2026-12-21.
 
-Last update: 2026-12-19 New York, Claude Code (PC): SEO pages added (D-137): /book/, /gdt/ hub and 5 GD&T guides, sitemap.xml, robots.txt, canonical/og/JSON-LD on every page, Search Console verification file.
+Last update: 2026-12-19 06:15 New York, Claude Code (PC): book format buttons (Kindle orange, Paperback dark blue, Hardcover light blue) on the home page, /book/ and /gdt/ pages, all to Rodolfo's Amazon Associates link with the disclosure line; extra disclaimers removed (print-to-part D-139). Book pages are built by print-to-part `07-marketing/seo/make_site_pages.py`; the button CSS lives in index.html. Before that: SEO pages added (D-137): /book/, /gdt/ hub and 5 GD&T guides, sitemap.xml, robots.txt, canonical/og/JSON-LD on every page, Search Console verification file.
 
 ## Status
 - Live at https://printtopart.net (GitHub Pages from `main`, HTTPS enforced).
