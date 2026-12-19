@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flatness vs Parallelism (GD&amp;T): Difference and How to Check</title>
+<meta name="description" content="Flatness has no datum and controls form only; parallelism needs a datum and also limits tilt. Side-by-side table and how to check each on a surface plate.">
+<link rel="canonical" href="https://printtopart.net/gdt/flatness-vs-parallelism/">
+<meta property="og:title" content="Flatness vs Parallelism (GD&amp;T): Difference and How to Check">
+<meta property="og:description" content="Flatness has no datum and controls form only; parallelism needs a datum and also limits tilt. Side-by-side table and how to check each on a surface plate.">
+<meta property="og:url" content="https://printtopart.net/gdt/flatness-vs-parallelism/">
+<meta property="og:image" content="https://printtopart.net/assets/gdt/fig-flatness-zone-3d.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Print to Part">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1F2A44">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Flatness vs parallelism: the difference, and how to check each","description":"Flatness has no datum and controls form only; parallelism needs a datum and also limits tilt. Side-by-side table and how to check each on a surface plate.","image":"https://printtopart.net/assets/gdt/fig-flatness-zone-3d.png","author":{"@type":"Person","name":"Rodolfo T. Silva","url":"https://rodolfosilva.engineer"},"publisher":{"@id":"https://printtopart.net/#org"},"datePublished":"2026-12-18","dateModified":"2026-12-18","mainEntityOfPage":"https://printtopart.net/gdt/flatness-vs-parallelism/","about":["Flatness","Parallelism","Geometric dimensioning and tolerancing"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://printtopart.net/"},{"@type":"ListItem","position":2,"name":"GD&T guides","item":"https://printtopart.net/gdt/"},{"@type":"ListItem","position":3,"name":"Flatness vs parallelism","item":"https://printtopart.net/gdt/flatness-vs-parallelism/"}]},{"@type":"Organization","@id":"https://printtopart.net/#org","name":"Print to Part","url":"https://printtopart.net/","logo":"https://printtopart.net/assets/logo.png","sameAs":["https://www.youtube.com/@printtopartshorts","https://www.instagram.com/printtopartshorts/","https://www.facebook.com/printtopartshorts","https://www.tiktok.com/@printtopartshorts","https://www.threads.com/@printtopartshorts","https://www.linkedin.com/company/printtopartshorts"]}]}</script>
+<style>
+  :root {
+    --navy: #1F2A44; --panel: #141B2D; --bg: #E9EDF3; --grid: #DDE3EB; --ink: #1F2A44;
+    --muted: #4E5B72; --card: #FFFFFF; --line: #CDD5E0; --yellow: #FFD23F;
+    --gdt: #2D7FF9; --setup: #F28C28; --gcode: #2FB36D; --cam: #8E44AD;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0F1524; --grid: #18213A; --ink: #E9EDF3; --muted: #AFBACA; --card: #141B2D; --line: #26304A; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; color: var(--ink); line-height: 1.55;
+    font-family: Bahnschrift, "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg);
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 48px 0 24px; display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+  header img { width: 88px; height: 88px; border-radius: 18px; box-shadow: 0 2px 10px rgba(20,27,45,.25); }
+  h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1; margin: 0; letter-spacing: .01em; }
+  .tag { margin: 6px 0 0; color: var(--muted); font-size: 1.1rem; }
+  .intro { font-size: 1.15rem; max-width: 62ch; margin: 8px 0 20px; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 28px; padding: 0; list-style: none; }
+  .chips li { padding: 4px 14px; border-radius: 999px; font-weight: 700; font-size: .9rem; letter-spacing: .04em; }
+  .c-gdt { background: var(--gdt); color: #fff; } .c-setup { background: var(--setup); color: var(--navy); }
+  .c-gcode { background: var(--gcode); color: var(--navy); } .c-cam { background: var(--cam); color: #fff; }
+  .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 40px; }
+  .btn.soc { flex-direction: row; align-items: center; gap: 14px; }
+  .btn.soc svg { width: 28px; height: 28px; flex: none; fill: currentColor; }
+  .btn.soc span { display: flex; flex-direction: column; gap: 2px; }
+  .btn {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-decoration: none;
+    background: var(--navy); color: #fff; padding: 14px 18px; border-radius: 12px; font-weight: 700;
+    border: 1px solid var(--navy); transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .btn:hover, .btn:focus-visible { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(20,27,45,.3); }
+  .btn small { font-weight: 400; opacity: .85; font-size: .85rem; }
+  .btn.inline { display: inline-flex; flex-direction: row; align-items: center; }
+  .btn.book { background: var(--yellow); color: var(--navy); border-color: var(--yellow); }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin-bottom: 24px; }
+  h2 { margin: 0 0 12px; font-size: 1.5rem; }
+  h3 { margin: 0 0 10px; font-size: 1.2rem; }
+  .grid2 { display: grid; grid-template-columns: minmax(0, 300px) 1fr; gap: 24px; align-items: center; }
+  @media (max-width: 640px) { .grid2 { grid-template-columns: 1fr; } }
+  .player { position: relative; aspect-ratio: 9 / 16; width: 100%; max-width: 300px; border-radius: 12px; overflow: hidden; background: var(--panel); }
+  .player button { all: unset; cursor: pointer; position: absolute; inset: 0; display: block; }
+  .player img, .player iframe { width: 100%; height: 100%; object-fit: cover; border: 0; display: block; }
+  .play { position: absolute; left: 50%; top: 50%; width: 72px; height: 72px; margin: -36px 0 0 -36px; border-radius: 50%;
+          background: rgba(20,27,45,.82); display: grid; place-items: center; }
+  .play::after { content: ""; border-left: 22px solid #fff; border-top: 14px solid transparent; border-bottom: 14px solid transparent; margin-left: 6px; }
+  .player button:focus-visible .play { outline: 3px solid var(--yellow); outline-offset: 3px; }
+  .book-img { width: 100%; max-width: 240px; height: auto; border-radius: 6px; box-shadow: 0 6px 18px rgba(20,27,45,.3); }
+  .muted { color: var(--muted); }
+  footer { padding: 16px 0 48px; font-size: .92rem; color: var(--muted); }
+  footer p { margin: 6px 0; }
+  footer .ai { font-size: .78rem; opacity: .8; }
+  .cta { display: grid; grid-template-columns: 120px 1fr; gap: 20px; align-items: center; text-decoration: none;
+         background: var(--card); border: 3px solid var(--yellow); border-radius: 16px; padding: 18px 20px; margin: 0 0 28px;
+         box-shadow: 0 4px 16px rgba(20,27,45,.18); transition: transform .12s ease, box-shadow .12s ease; }
+  .cta:hover, .cta:focus-visible { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(20,27,45,.28); }
+  .cta img { width: 120px; height: auto; border-radius: 4px; box-shadow: 0 4px 12px rgba(20,27,45,.3); }
+  .cta-text { display: flex; flex-direction: column; gap: 6px; }
+  .cta-kicker { font-weight: 700; font-size: 1.05rem; color: var(--muted); }
+  .cta-title { font-weight: 800; font-size: clamp(1.4rem, 4vw, 1.9rem); line-height: 1.15; }
+  .cta-body { font-size: .98rem; }
+  .cta-btn { align-self: flex-start; margin-top: 4px; background: var(--yellow); color: var(--navy); font-weight: 800;
+             padding: 10px 18px; border-radius: 10px; }
+  @media (max-width: 520px) { .cta { grid-template-columns: 84px 1fr; gap: 14px; } .cta img { width: 84px; } .cta-body { display: none; } }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  .cards a { display: block; text-decoration: none; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .cards a b { display: block; font-size: 1.05rem; margin-bottom: 4px; }
+  .cards a span { color: var(--muted); font-size: .93rem; }
+
+  .top { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 22px 0 6px; }
+  .brand { display: flex; gap: 10px; align-items: center; text-decoration: none; font-weight: 700; font-size: 1.2rem; }
+  .brand img { width: 40px; height: 40px; border-radius: 9px; }
+  .topnav { display: flex; gap: 6px 16px; flex-wrap: wrap; font-weight: 700; }
+  .topnav a { text-decoration: none; } .topnav a:hover { text-decoration: underline; }
+  .crumbs { font-size: .9rem; color: var(--muted); margin: 10px 0 0; }
+  .crumbs a { color: var(--muted); }
+  article h1 { font-size: clamp(1.9rem, 5vw, 2.7rem); line-height: 1.1; margin: 14px 0 10px; }
+  .lede { font-size: 1.15rem; max-width: 68ch; }
+  .answer { border-left: 6px solid var(--gdt); }
+  article section { max-width: 100%; }
+  article p, article li { max-width: 72ch; }
+  figure.fig { margin: 16px 0; }
+  figure.fig img { width: 100%; max-width: 640px; height: auto; background: #fff; border-radius: 10px; border: 1px solid var(--line); display: block; }
+  figure.fig figcaption { font-size: .9rem; color: var(--muted); margin-top: 6px; max-width: 640px; }
+  table.t { border-collapse: collapse; width: 100%; font-size: .97rem; margin: 10px 0; }
+  table.t th, table.t td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  table.t th { background: var(--navy); color: #fff; }
+  .tablewrap { overflow-x: auto; }
+  td.sym svg { width: 28px; height: 28px; display: block; color: var(--ink); }
+  tr.fam td { background: var(--bg); font-weight: 800; letter-spacing: .03em; }
+  ol.steps li { margin-bottom: 6px; }
+  .watch { border-left: 6px solid #D64545; }
+  .src { font-size: .9rem; color: var(--muted); }
+  .bookbox { display: grid; grid-template-columns: 110px 1fr; gap: 18px; align-items: center; border: 3px solid var(--yellow); }
+  .bookbox img { width: 110px; height: auto; border-radius: 4px; box-shadow: 0 4px 12px rgba(20,27,45,.3); }
+  .btnrow { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+  .btn.small { padding: 9px 14px; display: inline-flex; flex-direction: row; }
+  .related ul { columns: 2; padding-left: 18px; } @media (max-width: 560px) { .related ul { columns: 1; } }
+  .short { display: grid; grid-template-columns: 180px 1fr; gap: 18px; align-items: center; }
+  .short .player { max-width: 180px; } .short .play { width: 52px; height: 52px; margin: -26px 0 0 -26px; }
+  @media (max-width: 520px) { .bookbox, .short { grid-template-columns: 1fr; } }
+  .hero { display: grid; grid-template-columns: 220px 1fr; gap: 26px; align-items: center; }
+  .hero img { width: 100%; max-width: 220px; height: auto; border-radius: 6px; box-shadow: 0 6px 18px rgba(20,27,45,.3); }
+  @media (max-width: 620px) { .hero { grid-template-columns: 1fr; } }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  .cards a { display: block; text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .cards a b { display: block; font-size: 1.05rem; margin-bottom: 4px; }
+  .cards a span { color: var(--muted); font-size: .93rem; }
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="top"><a class="brand" href="/"><img src="/assets/logo.png" alt="" width="40" height="40">Print to Part</a><nav class="topnav" aria-label="Site"><a href="/gdt/">GD&amp;T guides</a><a href="/book/">The book</a><a href="/videos.html">Videos</a></nav></div><p class="crumbs"><a href="/">Home</a> › <a href="/gdt/">GD&amp;T guides</a> › <a href="/gdt/flatness-vs-parallelism/">Flatness vs parallelism</a></p>
+<article>
+<h1>Flatness vs parallelism: the difference, and how to check each</h1>
+
+<p class="lede">Flatness and parallelism both give a zone between two parallel planes. The difference is the datum: flatness controls the shape of one surface on its own, while parallelism holds that surface parallel to a datum, so it also limits tilt.</p>
+
+<section class="answer" aria-labelledby="short">
+<h2 id="short">The short answer</h2>
+<ul>
+<li><b>Flatness</b> never uses a datum. Every point of the surface must lie between two parallel planes spaced the tolerance apart, and those planes may tilt to fit the surface. It controls form only, not size, angle or location. <span class="src">Book p. 38</span></li>
+<li><b>Parallelism</b> always needs a datum. The two planes must also be parallel to the datum, so the callout controls the face's orientation <i>and</i> its flatness, both to the same value. It does not control size: the zone can sit at any height inside the size limits. <span class="src">Book p. 44</span></li>
+</ul>
+<p>A face can be perfectly flat and still fail parallelism, because it is tilted relative to the datum.</p>
+</section>
+
+<section aria-labelledby="table">
+<h2 id="table">Side by side</h2>
+<div class="tablewrap"><table class="t">
+<tr><th></th><th>Flatness</th><th>Parallelism</th></tr>
+<tr><td>Datum</td><td>None, ever</td><td>Required</td></tr>
+<tr><td>Zone</td><td>2 parallel planes, free to tilt</td><td>2 parallel planes, parallel to the datum (or a Ø cylinder for an axis)</td></tr>
+<tr><td>Controls</td><td>Form of this one surface</td><td>Orientation to the datum, and flatness of the face to the same value</td></tr>
+<tr><td>Does not control</td><td>Size, angle, location</td><td>Size or height: the zone floats within the size limits</td></tr>
+<tr><td>MMC / LMC</td><td>Not on a surface</td><td>Only on features of size (an axis or center plane)</td></tr>
+<tr><td>Check on the plate</td><td>Part on 3 jacks, leveled; sweep; highest − lowest</td><td>Datum face down on the plate; sweep the top; highest − lowest</td></tr>
+</table></div>
+<p class="src">Book pp. 38, 44 and the look-alike table, p. 124.</p>
+</section>
+
+<section aria-labelledby="flat">
+<h2 id="flat">Flatness on a part</h2>
+<figure class="fig"><img src="/assets/gdt/fig-flatness-callout-v2.png" alt="Bracket drawing with a .003 flatness feature control frame on the bottom face and a .375 ±.005 thickness" width="1000" loading="lazy"><figcaption>Flatness callout on the bottom face of a bracket (book p. 38).</figcaption></figure>
+<p>On this bracket the .003 flatness frame points at the bottom face (1). Under the leg (2) there is no opposite face within the .375 size, so only this callout controls flatness there. Where the faces <i>are</i> opposite each other (3), the .375 ±.005 size tolerance already holds flatness to .010 through Rule #1, so the .003 frame is tighter and adds a real requirement. <span class="src">Book p. 38; Rule #1, p. 16</span></p>
+<figure class="fig"><img src="/assets/gdt/fig-flatness-zone-3d.png" alt="Wavy surface inside a .003 tolerance zone made of two parallel planes" width="1000" loading="lazy"><figcaption>The flatness zone: two parallel planes .003 apart that may tilt to fit the surface (gap exaggerated).</figcaption></figure>
+</section>
+
+<section aria-labelledby="checkflat">
+<h2 id="checkflat">How to measure flatness with a dial indicator</h2>
+<p>Tools: surface plate, three jacks on risers, a dial indicator on a stand. <span class="src">Book p. 39</span></p>
+<figure class="fig"><img src="/assets/gdt/fig-flatness-inspect.png" alt="Bracket upside down on three jacks on a surface plate, dial indicator sweeping the top face" width="1000" loading="lazy"><figcaption>Flatness check: part on 3 jacks, leveled, whole surface swept (book p. 39).</figcaption></figure>
+<ol class="steps">
+<li>Turn the part over so the controlled face is up. Set it on the three jacks, with any leg hanging clear.</li>
+<li>Level it: adjust the jacks until three far-apart points on the face read the same.</li>
+<li>Sweep the whole surface in a grid, edges and corners included. Note the highest and lowest readings.</li>
+<li>Flatness error = highest reading − lowest reading.</li>
+</ol>
+<p><b>Pass</b> if the error is .003 or less. <b>Record</b> the error and how many points you read. <b>Before you reject</b>, clean and level again and repeat: leveling on three points can only read high, so a CMM minimum-zone fit has the final word. <span class="src">Book p. 39</span></p>
+</section>
+
+<section aria-labelledby="par">
+<h2 id="par">Parallelism on a part</h2>
+<figure class="fig"><img src="/assets/gdt/fig-par-callout-v2.png" alt="Block .750 ±.005 thick with .002 parallelism to datum A on the top face" width="1000" loading="lazy"><figcaption>Parallelism callout: top face .002 to datum A, the bottom face (book p. 44).</figcaption></figure>
+<p>Here the top face carries .002 parallelism to datum A, the bottom face (1, 2). The .750 ±.005 size limits still apply (3). Because A is the opposite face, the .002 adds a requirement only because it is tighter than the .010 size tolerance. <span class="src">Book p. 44</span></p>
+<figure class="fig"><img src="/assets/gdt/fig-par-zone.png" alt="Top face inside two planes .002 apart, parallel to the plate that simulates datum A" width="1000" loading="lazy"><figcaption>The parallelism zone: two planes .002 apart, parallel to A, free to sit at any height inside the size limits.</figcaption></figure>
+</section>
+
+<section aria-labelledby="checkpar">
+<h2 id="checkpar">How to check parallelism</h2>
+<p>Tools: surface plate, height gauge or stand, test indicator, micrometer. <span class="src">Book p. 45</span></p>
+<figure class="fig"><img src="/assets/gdt/fig-par-inspect.png" alt="Part with datum A down on a surface plate, test indicator on a height stand sweeping the top face" width="1000" loading="lazy"><figcaption>Parallelism check: datum A down, every reading within .002 of every other (book p. 45).</figcaption></figure>
+<ol class="steps">
+<li>Clean the plate and the part. Set datum A down on the plate; it must not rock.</li>
+<li>Zero the indicator on the top face.</li>
+<li>Sweep the whole face in a grid, edges included.</li>
+<li>Parallelism error = highest − lowest reading (the full indicator movement over the face).</li>
+<li>Check the size, .745–.755, separately with a micrometer.</li>
+</ol>
+<p><b>Pass</b> if all readings are within .002 and the size is within limits. <b>Before you reject</b>, look for burrs and chips on the plate and the part; if datum A itself is not flat, the result depends on how the part sits, so report it. <span class="src">Book p. 45</span></p>
+</section>
+
+<section class="watch" aria-labelledby="mistakes">
+<h2 id="mistakes">Mistakes that mix them up</h2>
+<ul>
+<li><b>Checking flatness with the part resting on its opposite face.</b> That compares the two faces: it is a parallelism check, not flatness. <span class="src">p. 39</span></li>
+<li><b>Reading only a few spots.</b> Low corners and edges hide between them. Sweep the whole surface. <span class="src">p. 39</span></li>
+<li><b>Calling micrometer readings "parallelism".</b> A mic sees local thickness, not the whole face against datum A. <span class="src">p. 45</span></li>
+<li><b>Putting the wrong face down.</b> The face with the datum symbol goes on the plate. <span class="src">p. 45</span></li>
+</ul>
+</section>
+
+<section aria-labelledby="same">
+<h2 id="same">Flatness and parallelism on the same surface</h2>
+<p>Parallelism already limits the flatness of the face to its own value (book p. 44). So a flatness frame on the same face only adds a requirement when its value is smaller than the parallelism value, for example a face that must be very flat but only roughly parallel.</p>
+</section>
+
+<section aria-labelledby="vid">
+<h2 id="vid">Watch it in 30 seconds</h2>
+<div class="short"><div class="player"><button type="button" data-yt="Ugs2i9soVoE" aria-label="Play: Flatness vs Parallelism: Not the Same Callout (loads the YouTube player)"><img src="/assets/posters/PTP-01.jpg" alt="" width="270" height="480" loading="lazy"><span class="play" aria-hidden="true"></span></button></div><div><h3>Flatness vs Parallelism: Not the Same Callout</h3><p>A flat face that is tilted can still fail parallelism. The difference in one short.</p><p class="muted">The player loads from YouTube only when you press play.</p></div></div>
+</section>
+
+<section class="bookbox" aria-label="The book"><img src="/assets/book-cover.jpg" alt="Cover of The Machinist GD&amp;T Handbook" width="480" height="742" loading="lazy"><div><h2>Go deeper in the book</h2><p>This guide is drawn from pp. 38–39, 44–45 and 124 of <b>The Machinist GD&amp;T Handbook</b>: every control on a READ IT page and a CHECK IT page, with the setup, the steps, what passes and what to record.</p><div class="btnrow"><a class="btn small" href="/book/">About the book</a><a class="btn small book" href="https://www.amazon.com/dp/B0HTCNXJMV" rel="noopener">See it on Amazon &rarr;</a></div></div></section>
+<section class="related" aria-labelledby="rel"><h2 id="rel">More shop-floor GD&amp;T guides</h2><ul><li><a href="/gdt/datum-reference-frame/">Datum reference frame (3-2-1)</a></li><li><a href="/gdt/mmc-vs-lmc-bonus-tolerance/">MMC vs LMC and bonus tolerance</a></li><li><a href="/gdt/feature-control-frame/">How to read a feature control frame</a></li><li><a href="/gdt/concentricity/">Concentricity (removed in 2018)</a></li><li><a href="/gdt/">GD&amp;T symbols chart</a></li></ul></section>
+<p class="src">By Rodolfo T. Silva, author of The Machinist GD&amp;T Handbook. Based on ASME Y14.5-2018, explained in our own words; not affiliated with or endorsed by ASME. Example parts are teaching parts. Check critical work against the governing drawing and the standard. Updated 2026-12-18.</p>
+</article>
+<footer>
+    <p>Contact: <a href="mailto:hello@printtopart.net">hello@printtopart.net</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+    <p>© 2026 Print to Part</p>
+    <p class="ai">AI narration. The host is AI-generated.</p>
+  </footer>
+</main>
+<script>
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-yt]');
+    if (!b) return;
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + b.getAttribute('data-yt') + '?autoplay=1&rel=0';
+    f.title = b.getAttribute('aria-label').replace(' (loads the YouTube player)', '');
+    f.allow = 'autoplay; encrypted-media; picture-in-picture';
+    f.allowFullscreen = true;
+    var p = b.parentNode; p.innerHTML = ''; p.appendChild(f);
+  });
+</script>
+</body>
+</html>

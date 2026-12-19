@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Machinist GD&amp;T Handbook: Read, Apply and Inspect GD&amp;T</title>
+<meta name="description" content="Shop-floor GD&amp;T handbook for machinists and inspectors: each control on a READ IT page and a CHECK IT page, with the setup, steps and pass criteria.">
+<link rel="canonical" href="https://printtopart.net/book/">
+<meta property="og:title" content="The Machinist GD&amp;T Handbook: Read, Apply and Inspect GD&amp;T">
+<meta property="og:description" content="Shop-floor GD&amp;T handbook for machinists and inspectors: each control on a READ IT page and a CHECK IT page, with the setup, steps and pass criteria.">
+<meta property="og:url" content="https://printtopart.net/book/">
+<meta property="og:image" content="https://printtopart.net/assets/og-book.jpg">
+<meta property="og:type" content="book">
+<meta property="og:site_name" content="Print to Part">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1F2A44">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Book","@id":"https://printtopart.net/book/#book","name":"The Machinist GD&T Handbook","alternativeHeadline":"How to read, apply and inspect GD&T on the shop floor","author":{"@type":"Person","name":"Rodolfo T. Silva","url":"https://rodolfosilva.engineer"},"inLanguage":"en","numberOfPages":144,"image":"https://printtopart.net/assets/book-cover.jpg","url":"https://printtopart.net/book/","sameAs":"https://www.amazon.com/dp/B0HTCNXJMV","about":["Geometric dimensioning and tolerancing","ASME Y14.5-2018","Quality inspection"],"workExample":[{"@type":"Book","bookFormat":"https://schema.org/Paperback","isbn":"9798146724232","url":"https://www.amazon.com/dp/B0HTCNXJMV"},{"@type":"Book","bookFormat":"https://schema.org/Hardcover","isbn":"9798148237594","url":"https://www.amazon.com/dp/B0HTPRSPNG"},{"@type":"Book","bookFormat":"https://schema.org/EBook","url":"https://www.amazon.com/dp/B0HWTT54R4"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://printtopart.net/"},{"@type":"ListItem","position":2,"name":"The book","item":"https://printtopart.net/book/"}]},{"@type":"Organization","@id":"https://printtopart.net/#org","name":"Print to Part","url":"https://printtopart.net/","logo":"https://printtopart.net/assets/logo.png","sameAs":["https://www.youtube.com/@printtopartshorts","https://www.instagram.com/printtopartshorts/","https://www.facebook.com/printtopartshorts","https://www.tiktok.com/@printtopartshorts","https://www.threads.com/@printtopartshorts","https://www.linkedin.com/company/printtopartshorts"]}]}</script>
+<style>
+  :root {
+    --navy: #1F2A44; --panel: #141B2D; --bg: #E9EDF3; --grid: #DDE3EB; --ink: #1F2A44;
+    --muted: #4E5B72; --card: #FFFFFF; --line: #CDD5E0; --yellow: #FFD23F;
+    --gdt: #2D7FF9; --setup: #F28C28; --gcode: #2FB36D; --cam: #8E44AD;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0F1524; --grid: #18213A; --ink: #E9EDF3; --muted: #AFBACA; --card: #141B2D; --line: #26304A; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; color: var(--ink); line-height: 1.55;
+    font-family: Bahnschrift, "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg);
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 48px 0 24px; display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+  header img { width: 88px; height: 88px; border-radius: 18px; box-shadow: 0 2px 10px rgba(20,27,45,.25); }
+  h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1; margin: 0; letter-spacing: .01em; }
+  .tag { margin: 6px 0 0; color: var(--muted); font-size: 1.1rem; }
+  .intro { font-size: 1.15rem; max-width: 62ch; margin: 8px 0 20px; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 28px; padding: 0; list-style: none; }
+  .chips li { padding: 4px 14px; border-radius: 999px; font-weight: 700; font-size: .9rem; letter-spacing: .04em; }
+  .c-gdt { background: var(--gdt); color: #fff; } .c-setup { background: var(--setup); color: var(--navy); }
+  .c-gcode { background: var(--gcode); color: var(--navy); } .c-cam { background: var(--cam); color: #fff; }
+  .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 40px; }
+  .btn.soc { flex-direction: row; align-items: center; gap: 14px; }
+  .btn.soc svg { width: 28px; height: 28px; flex: none; fill: currentColor; }
+  .btn.soc span { display: flex; flex-direction: column; gap: 2px; }
+  .btn {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-decoration: none;
+    background: var(--navy); color: #fff; padding: 14px 18px; border-radius: 12px; font-weight: 700;
+    border: 1px solid var(--navy); transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .btn:hover, .btn:focus-visible { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(20,27,45,.3); }
+  .btn small { font-weight: 400; opacity: .85; font-size: .85rem; }
+  .btn.inline { display: inline-flex; flex-direction: row; align-items: center; }
+  .btn.book { background: var(--yellow); color: var(--navy); border-color: var(--yellow); }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin-bottom: 24px; }
+  h2 { margin: 0 0 12px; font-size: 1.5rem; }
+  h3 { margin: 0 0 10px; font-size: 1.2rem; }
+  .grid2 { display: grid; grid-template-columns: minmax(0, 300px) 1fr; gap: 24px; align-items: center; }
+  @media (max-width: 640px) { .grid2 { grid-template-columns: 1fr; } }
+  .player { position: relative; aspect-ratio: 9 / 16; width: 100%; max-width: 300px; border-radius: 12px; overflow: hidden; background: var(--panel); }
+  .player button { all: unset; cursor: pointer; position: absolute; inset: 0; display: block; }
+  .player img, .player iframe { width: 100%; height: 100%; object-fit: cover; border: 0; display: block; }
+  .play { position: absolute; left: 50%; top: 50%; width: 72px; height: 72px; margin: -36px 0 0 -36px; border-radius: 50%;
+          background: rgba(20,27,45,.82); display: grid; place-items: center; }
+  .play::after { content: ""; border-left: 22px solid #fff; border-top: 14px solid transparent; border-bottom: 14px solid transparent; margin-left: 6px; }
+  .player button:focus-visible .play { outline: 3px solid var(--yellow); outline-offset: 3px; }
+  .book-img { width: 100%; max-width: 240px; height: auto; border-radius: 6px; box-shadow: 0 6px 18px rgba(20,27,45,.3); }
+  .muted { color: var(--muted); }
+  footer { padding: 16px 0 48px; font-size: .92rem; color: var(--muted); }
+  footer p { margin: 6px 0; }
+  footer .ai { font-size: .78rem; opacity: .8; }
+  .cta { display: grid; grid-template-columns: 120px 1fr; gap: 20px; align-items: center; text-decoration: none;
+         background: var(--card); border: 3px solid var(--yellow); border-radius: 16px; padding: 18px 20px; margin: 0 0 28px;
+         box-shadow: 0 4px 16px rgba(20,27,45,.18); transition: transform .12s ease, box-shadow .12s ease; }
+  .cta:hover, .cta:focus-visible { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(20,27,45,.28); }
+  .cta img { width: 120px; height: auto; border-radius: 4px; box-shadow: 0 4px 12px rgba(20,27,45,.3); }
+  .cta-text { display: flex; flex-direction: column; gap: 6px; }
+  .cta-kicker { font-weight: 700; font-size: 1.05rem; color: var(--muted); }
+  .cta-title { font-weight: 800; font-size: clamp(1.4rem, 4vw, 1.9rem); line-height: 1.15; }
+  .cta-body { font-size: .98rem; }
+  .cta-btn { align-self: flex-start; margin-top: 4px; background: var(--yellow); color: var(--navy); font-weight: 800;
+             padding: 10px 18px; border-radius: 10px; }
+  @media (max-width: 520px) { .cta { grid-template-columns: 84px 1fr; gap: 14px; } .cta img { width: 84px; } .cta-body { display: none; } }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  .cards a { display: block; text-decoration: none; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .cards a b { display: block; font-size: 1.05rem; margin-bottom: 4px; }
+  .cards a span { color: var(--muted); font-size: .93rem; }
+
+  .top { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 22px 0 6px; }
+  .brand { display: flex; gap: 10px; align-items: center; text-decoration: none; font-weight: 700; font-size: 1.2rem; }
+  .brand img { width: 40px; height: 40px; border-radius: 9px; }
+  .topnav { display: flex; gap: 6px 16px; flex-wrap: wrap; font-weight: 700; }
+  .topnav a { text-decoration: none; } .topnav a:hover { text-decoration: underline; }
+  .crumbs { font-size: .9rem; color: var(--muted); margin: 10px 0 0; }
+  .crumbs a { color: var(--muted); }
+  article h1 { font-size: clamp(1.9rem, 5vw, 2.7rem); line-height: 1.1; margin: 14px 0 10px; }
+  .lede { font-size: 1.15rem; max-width: 68ch; }
+  .answer { border-left: 6px solid var(--gdt); }
+  article section { max-width: 100%; }
+  article p, article li { max-width: 72ch; }
+  figure.fig { margin: 16px 0; }
+  figure.fig img { width: 100%; max-width: 640px; height: auto; background: #fff; border-radius: 10px; border: 1px solid var(--line); display: block; }
+  figure.fig figcaption { font-size: .9rem; color: var(--muted); margin-top: 6px; max-width: 640px; }
+  table.t { border-collapse: collapse; width: 100%; font-size: .97rem; margin: 10px 0; }
+  table.t th, table.t td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  table.t th { background: var(--navy); color: #fff; }
+  .tablewrap { overflow-x: auto; }
+  td.sym svg { width: 28px; height: 28px; display: block; color: var(--ink); }
+  tr.fam td { background: var(--bg); font-weight: 800; letter-spacing: .03em; }
+  ol.steps li { margin-bottom: 6px; }
+  .watch { border-left: 6px solid #D64545; }
+  .src { font-size: .9rem; color: var(--muted); }
+  .bookbox { display: grid; grid-template-columns: 110px 1fr; gap: 18px; align-items: center; border: 3px solid var(--yellow); }
+  .bookbox img { width: 110px; height: auto; border-radius: 4px; box-shadow: 0 4px 12px rgba(20,27,45,.3); }
+  .btnrow { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+  .btn.small { padding: 9px 14px; display: inline-flex; flex-direction: row; }
+  .related ul { columns: 2; padding-left: 18px; } @media (max-width: 560px) { .related ul { columns: 1; } }
+  .short { display: grid; grid-template-columns: 180px 1fr; gap: 18px; align-items: center; }
+  .short .player { max-width: 180px; } .short .play { width: 52px; height: 52px; margin: -26px 0 0 -26px; }
+  @media (max-width: 520px) { .bookbox, .short { grid-template-columns: 1fr; } }
+  .hero { display: grid; grid-template-columns: 220px 1fr; gap: 26px; align-items: center; }
+  .hero img { width: 100%; max-width: 220px; height: auto; border-radius: 6px; box-shadow: 0 6px 18px rgba(20,27,45,.3); }
+  @media (max-width: 620px) { .hero { grid-template-columns: 1fr; } }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  .cards a { display: block; text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .cards a b { display: block; font-size: 1.05rem; margin-bottom: 4px; }
+  .cards a span { color: var(--muted); font-size: .93rem; }
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="top"><a class="brand" href="/"><img src="/assets/logo.png" alt="" width="40" height="40">Print to Part</a><nav class="topnav" aria-label="Site"><a href="/gdt/">GD&amp;T guides</a><a href="/book/">The book</a><a href="/videos.html">Videos</a></nav></div><p class="crumbs"><a href="/">Home</a> › <a href="/book/">The book</a></p>
+<article>
+
+<div class="hero">
+<img src="/assets/book-cover.jpg" alt="Cover of The Machinist GD&amp;T Handbook by Rodolfo T. Silva" width="480" height="742">
+<div>
+<h1>The Machinist GD&amp;T Handbook</h1>
+<p class="lede"><b>How to read, apply and inspect GD&amp;T on the shop floor.</b> Every geometric control on a typical shop part: what the callout means, and how to check it with a surface plate, indicators, gauges or a CMM.</p>
+<p>By Rodolfo T. Silva · Based on ASME Y14.5-2018 · Inch units · 144 pages, full color</p>
+<div class="btnrow">
+<a class="btn small book" href="https://www.amazon.com/dp/B0HTCNXJMV" rel="noopener">Paperback on Amazon &rarr;</a>
+<a class="btn small" href="https://www.amazon.com/dp/B0HTPRSPNG" rel="noopener">Hardcover</a>
+<a class="btn small" href="https://www.amazon.com/dp/B0HWTT54R4" rel="noopener">Kindle</a>
+</div>
+<p class="muted">The Kindle edition is a Print Replica: it reads on the Kindle apps and Fire tablets, not on Kindle e-readers.</p>
+</div>
+</div>
+
+<section aria-labelledby="how">
+<h2 id="how">Every symbol, the same two pages</h2>
+<ul>
+<li><b>READ IT</b> (left page): the symbol and a one-line definition; what it controls and what it doesn't; the callout on a typical shop part with numbered notes; the tolerance zone drawn large.</li>
+<li><b>CHECK IT</b> (right page): the tools and the setup on the same part; numbered steps; <b>PASS · RECORD · BEFORE YOU REJECT</b>; watch-outs and look-alikes not to confuse.</li>
+<li><b>WORK IT OUT</b>: topics with a calculation (position, bonus) add the formula, a worked example and a problem to try, with the answer.</li>
+</ul>
+<p class="src">From "How to use this book", p. 7. Two figures from the flatness spread, pp. 38–39:</p>
+<figure class="fig"><img src="/assets/gdt/fig-flatness-callout-v2.png" alt="READ IT: bracket drawing with a .003 flatness callout on the bottom face" width="1000" loading="lazy"><figcaption>READ IT: the callout on a typical shop part, with numbered notes.</figcaption></figure>
+<figure class="fig"><img src="/assets/gdt/fig-flatness-inspect.png" alt="CHECK IT: bracket upside down on three jacks on a surface plate, dial indicator sweeping the face" width="1000" loading="lazy"><figcaption>CHECK IT: the setup on the same part, then numbered steps, PASS, RECORD and BEFORE YOU REJECT.</figcaption></figure>
+</section>
+
+<section aria-labelledby="inside">
+<h2 id="inside">What is inside</h2>
+<ol>
+<li><b>Fundamentals:</b> reading a drawing, basic dimensions and tolerance zones, the feature control frame, features of size, Rule #1, MMC/LMC/RFS, bonus tolerance, virtual condition, datums and the datum reference frame, MMB/LMB/RMB, datum targets, modifiers, composite frames.</li>
+<li><b>Form:</b> straightness, flatness, circularity, cylindricity.</li>
+<li><b>Orientation:</b> parallelism, perpendicularity, angularity, orientation of holes and pins.</li>
+<li><b>Location:</b> position basics, position at MMC and LMC, hole patterns and composite position, projected tolerance zone, coaxial features.</li>
+<li><b>Profile:</b> line, surface, unequal and dynamic profile, coplanar surfaces.</li>
+<li><b>Runout:</b> circular and total.</li>
+<li><b>Legacy (pre-2018):</b> concentricity and symmetry, for older drawings.</li>
+<li><b>Shop inspection:</b> surface plate, dial and test indicators, setting up datums, functional gauges, pins and gauge blocks, V-blocks and centers, CMM basics, recording accept/reject.</li>
+<li><b>Worked parts:</b> mounting bracket, drive shaft, bearing housing, base plate.</li>
+<li><b>Tables and index:</b> position conversion, bonus and virtual condition tables, fastener formulas, a "which control?" chart, look-alike controls, 2009 → 2018 changes, glossary, reading checklist, inspection record sheets.</li>
+</ol>
+<p class="src">Contents, p. 5</p>
+</section>
+
+<section aria-labelledby="who">
+<h2 id="who">Who it is for</h2>
+<p>Machinists, CNC operators and programmers, quality inspectors, apprentices and technical students who need to read a print and check a part, not study the standard line by line.</p>
+</section>
+
+<section aria-labelledby="free">
+<h2 id="free">Try it first: free guides from the book</h2>
+<div class="cards"><a href="/gdt/flatness-vs-parallelism/"><b>Flatness vs parallelism</b><span>Same zone shape, one big difference: the datum. With both shop checks.</span></a><a href="/gdt/datum-reference-frame/"><b>Datum reference frame (3-2-1)</b><span>Datums A, B, C, six degrees of freedom, and why the order is the setup.</span></a><a href="/gdt/mmc-vs-lmc-bonus-tolerance/"><b>MMC vs LMC and bonus tolerance</b><span>Smallest hole, largest pin: MMC, LMC, RFS and the bonus worked out.</span></a><a href="/gdt/feature-control-frame/"><b>How to read a feature control frame</b><span>Left to right: what, how much, at what size, from where.</span></a><a href="/gdt/concentricity/"><b>Concentricity (removed in 2018)</b><span>Gone from Y14.5-2018. What it meant, and what replaces it.</span></a><a href="/gdt/"><b>GD&amp;T symbols chart</b><span>The 12 characteristics in five families, from the book's quick reference.</span></a></div>
+</section>
+
+<section aria-labelledby="author">
+<h2 id="author">About the author</h2>
+<p><b>Rodolfo T. Silva</b> is a mechanical engineer (B.S. Mechanical Engineering; M.S. Engineering Management, Design and Manufacturing). He wrote the handbook after seeing in machinist training how hard GD&amp;T callouts are to read and check on the shop floor, and makes the Print to Part shorts on GD&amp;T, machine setup and G-code. More at <a href="https://rodolfosilva.engineer" rel="noopener">rodolfosilva.engineer</a>.</p>
+</section>
+
+<section aria-labelledby="vid">
+<h2 id="vid">How the handbook works, in one short</h2>
+<div class="short"><div class="player"><button type="button" data-yt="8qtAOJDp6f4" aria-label="Play: Find Any GD&amp;T Symbol Fast: How This Handbook Works (loads the YouTube player)"><img src="/assets/posters/BOOK-01.jpg" alt="" width="270" height="480" loading="lazy"><span class="play" aria-hidden="true"></span></button></div><div><h3>Find Any GD&amp;T Symbol Fast: How This Handbook Works</h3><p>How the handbook is laid out, and how to find any symbol fast.</p><p class="muted">The player loads from YouTube only when you press play.</p></div></div>
+<p>Have the book? An honest review on Amazon helps other machinists find it.</p>
+</section>
+
+<p class="src">Independent reference: not affiliated with or endorsed by ASME, and not a substitute for ASME Y14.5-2018. ASME is a registered trademark of The American Society of Mechanical Engineers. Example parts are the author's own teaching parts.</p>
+
+</article>
+<footer>
+    <p>Contact: <a href="mailto:hello@printtopart.net">hello@printtopart.net</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+    <p>© 2026 Print to Part</p>
+    <p class="ai">AI narration. The host is AI-generated.</p>
+  </footer>
+</main>
+<script>
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-yt]');
+    if (!b) return;
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + b.getAttribute('data-yt') + '?autoplay=1&rel=0';
+    f.title = b.getAttribute('aria-label').replace(' (loads the YouTube player)', '');
+    f.allow = 'autoplay; encrypted-media; picture-in-picture';
+    f.allowFullscreen = true;
+    var p = b.parentNode; p.innerHTML = ''; p.appendChild(f);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MMC vs LMC in GD&amp;T, and How to Calculate Bonus Tolerance</title>
+<meta name="description" content="MMC is the smallest hole and the largest pin; LMC the opposite. When each is used, how each is checked, and bonus tolerance worked out hole by hole.">
+<link rel="canonical" href="https://printtopart.net/gdt/mmc-vs-lmc-bonus-tolerance/">
+<meta property="og:title" content="MMC vs LMC in GD&amp;T, and How to Calculate Bonus Tolerance">
+<meta property="og:description" content="MMC is the smallest hole and the largest pin; LMC the opposite. When each is used, how each is checked, and bonus tolerance worked out hole by hole.">
+<meta property="og:url" content="https://printtopart.net/gdt/mmc-vs-lmc-bonus-tolerance/">
+<meta property="og:image" content="https://printtopart.net/assets/gdt/fig-bonus-graph.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Print to Part">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1F2A44">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"MMC vs LMC, and how to calculate bonus tolerance","description":"MMC is the smallest hole and the largest pin; LMC the opposite. When each is used, how each is checked, and bonus tolerance worked out hole by hole.","image":"https://printtopart.net/assets/gdt/fig-bonus-graph.png","author":{"@type":"Person","name":"Rodolfo T. Silva","url":"https://rodolfosilva.engineer"},"publisher":{"@id":"https://printtopart.net/#org"},"datePublished":"2026-12-18","dateModified":"2026-12-18","mainEntityOfPage":"https://printtopart.net/gdt/mmc-vs-lmc-bonus-tolerance/","about":["Maximum material condition","Least material condition","Bonus tolerance"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://printtopart.net/"},{"@type":"ListItem","position":2,"name":"GD&T guides","item":"https://printtopart.net/gdt/"},{"@type":"ListItem","position":3,"name":"MMC vs LMC and bonus tolerance","item":"https://printtopart.net/gdt/mmc-vs-lmc-bonus-tolerance/"}]},{"@type":"Organization","@id":"https://printtopart.net/#org","name":"Print to Part","url":"https://printtopart.net/","logo":"https://printtopart.net/assets/logo.png","sameAs":["https://www.youtube.com/@printtopartshorts","https://www.instagram.com/printtopartshorts/","https://www.facebook.com/printtopartshorts","https://www.tiktok.com/@printtopartshorts","https://www.threads.com/@printtopartshorts","https://www.linkedin.com/company/printtopartshorts"]}]}</script>
+<style>
+  :root {
+    --navy: #1F2A44; --panel: #141B2D; --bg: #E9EDF3; --grid: #DDE3EB; --ink: #1F2A44;
+    --muted: #4E5B72; --card: #FFFFFF; --line: #CDD5E0; --yellow: #FFD23F;
+    --gdt: #2D7FF9; --setup: #F28C28; --gcode: #2FB36D; --cam: #8E44AD;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0F1524; --grid: #18213A; --ink: #E9EDF3; --muted: #AFBACA; --card: #141B2D; --line: #26304A; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; color: var(--ink); line-height: 1.55;
+    font-family: Bahnschrift, "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg);
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 48px 0 24px; display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+  header img { width: 88px; height: 88px; border-radius: 18px; box-shadow: 0 2px 10px rgba(20,27,45,.25); }
+  h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1; margin: 0; letter-spacing: .01em; }
+  .tag { margin: 6px 0 0; color: var(--muted); font-size: 1.1rem; }
+  .intro { font-size: 1.15rem; max-width: 62ch; margin: 8px 0 20px; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 28px; padding: 0; list-style: none; }
+  .chips li { padding: 4px 14px; border-radius: 999px; font-weight: 700; font-size: .9rem; letter-spacing: .04em; }
+  .c-gdt { background: var(--gdt); color: #fff; } .c-setup { background: var(--setup); color: var(--navy); }
+  .c-gcode { background: var(--gcode); color: var(--navy); } .c-cam { background: var(--cam); color: #fff; }
+  .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 40px; }
+  .btn.soc { flex-direction: row; align-items: center; gap: 14px; }
+  .btn.soc svg { width: 28px; height: 28px; flex: none; fill: currentColor; }
+  .btn.soc span { display: flex; flex-direction: column; gap: 2px; }
+  .btn {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-decoration: none;
+    background: var(--navy); color: #fff; padding: 14px 18px; border-radius: 12px; font-weight: 700;
+    border: 1px solid var(--navy); transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .btn:hover, .btn:focus-visible { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(20,27,45,.3); }
+  .btn small { font-weight: 400; opacity: .85; font-size: .85rem; }
+  .btn.inline { display: inline-flex; flex-direction: row; align-items: center; }
+  .btn.book { background: var(--yellow); color: var(--navy); border-color: var(--yellow); }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin-bottom: 24px; }
+  h2 { margin: 0 0 12px; font-size: 1.5rem; }
+  h3 { margin: 0 0 10px; font-size: 1.2rem; }
+  .grid2 { display: grid; grid-template-columns: minmax(0, 300px) 1fr; gap: 24px; align-items: center; }
+  @media (max-width: 640px) { .grid2 { grid-template-columns: 1fr; } }
+  .player { position: relative; aspect-ratio: 9 / 16; width: 100%; max-width: 300px; border-radius: 12px; overflow: hidden; background: var(--panel); }
+  .player button { all: unset; cursor: pointer; position: absolute; inset: 0; display: block; }
+  .player img, .player iframe { width: 100%; height: 100%; object-fit: cover; border: 0; display: block; }
+  .play { position: absolute; left: 50%; top: 50%; width: 72px; height: 72px; margin: -36px 0 0 -36px; border-radius: 50%;
+          background: rgba(20,27,45,.82); display: grid; place-items: center; }
+  .play::after { content: ""; border-left: 22px solid #fff; border-top: 14px solid transparent; border-bottom: 14px solid transparent; margin-left: 6px; }
+  .player button:focus-visible .play { outline: 3px solid var(--yellow); outline-offset: 3px; }
+  .book-img { width: 100%; max-width: 240px; height: auto; border-radius: 6px; box-shadow: 0 6px 18px rgba(20,27,45,.3); }
+  .muted { color: var(--muted); }
+  footer { padding: 16px 0 48px; font-size: .92rem; color: var(--muted); }
+  footer p { margin: 6px 0; }
+  footer .ai { font-size: .78rem; opacity: .8; }
+  .cta { display: grid; grid-template-columns: 120px 1fr; gap: 20px; align-items: center; text-decoration: none;
+         background: var(--card); border: 3px solid var(--yellow); border-radius: 16px; padding: 18px 20px; margin: 0 0 28px;
+         box-shadow: 0 4px 16px rgba(20,27,45,.18); transition: transform .12s ease, box-shadow .12s ease; }
+  .cta:hover, .cta:focus-visible { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(20,27,45,.28); }
+  .cta img { width: 120px; height: auto; border-radius: 4px; box-shadow: 0 4px 12px rgba(20,27,45,.3); }
+  .cta-text { display: flex; flex-direction: column; gap: 6px; }
+  .cta-kicker { font-weight: 700; font-size: 1.05rem; color: var(--muted); }
+  .cta-title { font-weight: 800; font-size: clamp(1.4rem, 4vw, 1.9rem); line-height: 1.15; }
+  .cta-body { font-size: .98rem; }
+  .cta-btn { align-self: flex-start; margin-top: 4px; background: var(--yellow); color: var(--navy); font-weight: 800;
+             padding: 10px 18px; border-radius: 10px; }
+  @media (max-width: 520px) { .cta { grid-template-columns: 84px 1fr; gap: 14px; } .cta img { width: 84px; } .cta-body { display: none; } }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  .cards a { display: block; text-decoration: none; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .cards a b { display: block; font-size: 1.05rem; margin-bottom: 4px; }
+  .cards a span { color: var(--muted); font-size: .93rem; }
+
+  .top { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 22px 0 6px; }
+  .brand { display: flex; gap: 10px; align-items: center; text-decoration: none; font-weight: 700; font-size: 1.2rem; }
+  .brand img { width: 40px; height: 40px; border-radius: 9px; }
+  .topnav { display: flex; gap: 6px 16px; flex-wrap: wrap; font-weight: 700; }
+  .topnav a { text-decoration: none; } .topnav a:hover { text-decoration: underline; }
+  .crumbs { font-size: .9rem; color: var(--muted); margin: 10px 0 0; }
+  .crumbs a { color: var(--muted); }
+  article h1 { font-size: clamp(1.9rem, 5vw, 2.7rem); line-height: 1.1; margin: 14px 0 10px; }
+  .lede { font-size: 1.15rem; max-width: 68ch; }
+  .answer { border-left: 6px solid var(--gdt); }
+  article section { max-width: 100%; }
+  article p, article li { max-width: 72ch; }
+  figure.fig { margin: 16px 0; }
+  figure.fig img { width: 100%; max-width: 640px; height: auto; background: #fff; border-radius: 10px; border: 1px solid var(--line); display: block; }
+  figure.fig figcaption { font-size: .9rem; color: var(--muted); margin-top: 6px; max-width: 640px; }
+  table.t { border-collapse: collapse; width: 100%; font-size: .97rem; margin: 10px 0; }
+  table.t th, table.t td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  table.t th { background: var(--navy); color: #fff; }
+  .tablewrap { overflow-x: auto; }
+  td.sym svg { width: 28px; height: 28px; display: block; color: var(--ink); }
+  tr.fam td { background: var(--bg); font-weight: 800; letter-spacing: .03em; }
+  ol.steps li { margin-bottom: 6px; }
+  .watch { border-left: 6px solid #D64545; }
+  .src { font-size: .9rem; color: var(--muted); }
+  .bookbox { display: grid; grid-template-columns: 110px 1fr; gap: 18px; align-items: center; border: 3px solid var(--yellow); }
+  .bookbox img { width: 110px; height: auto; border-radius: 4px; box-shadow: 0 4px 12px rgba(20,27,45,.3); }
+  .btnrow { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+  .btn.small { padding: 9px 14px; display: inline-flex; flex-direction: row; }
+  .related ul { columns: 2; padding-left: 18px; } @media (max-width: 560px) { .related ul { columns: 1; } }
+  .short { display: grid; grid-template-columns: 180px 1fr; gap: 18px; align-items: center; }
+  .short .player { max-width: 180px; } .short .play { width: 52px; height: 52px; margin: -26px 0 0 -26px; }
+  @media (max-width: 520px) { .bookbox, .short { grid-template-columns: 1fr; } }
+  .hero { display: grid; grid-template-columns: 220px 1fr; gap: 26px; align-items: center; }
+  .hero img { width: 100%; max-width: 220px; height: auto; border-radius: 6px; box-shadow: 0 6px 18px rgba(20,27,45,.3); }
+  @media (max-width: 620px) { .hero { grid-template-columns: 1fr; } }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  .cards a { display: block; text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .cards a b { display: block; font-size: 1.05rem; margin-bottom: 4px; }
+  .cards a span { color: var(--muted); font-size: .93rem; }
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="top"><a class="brand" href="/"><img src="/assets/logo.png" alt="" width="40" height="40">Print to Part</a><nav class="topnav" aria-label="Site"><a href="/gdt/">GD&amp;T guides</a><a href="/book/">The book</a><a href="/videos.html">Videos</a></nav></div><p class="crumbs"><a href="/">Home</a> › <a href="/gdt/">GD&amp;T guides</a> › <a href="/gdt/mmc-vs-lmc-bonus-tolerance/">MMC vs LMC and bonus tolerance</a></p>
+<article>
+<h1>MMC vs LMC, and how to calculate bonus tolerance</h1>
+
+<p class="lede">MMC and LMC are the two size limits of a feature of size: the one with the most material on the part and the one with the least. A tolerance stated "at MMC" grows as the feature moves away from MMC, and that extra is the bonus tolerance.</p>
+
+<section class="answer" aria-labelledby="short">
+<h2 id="short">The short answer</h2>
+<ul>
+<li><b>MMC</b> (maximum material condition): the most material on the part, so the <b>smallest hole</b> and the <b>largest pin</b>.</li>
+<li><b>LMC</b> (least material condition): the least material, so the <b>largest hole</b> and the <b>smallest pin</b>.</li>
+<li><b>RFS</b> (regardless of feature size): no modifier in the frame; the tolerance stays the same at any size.</li>
+</ul>
+<p class="src">Book p. 18</p>
+</section>
+
+<section aria-labelledby="ex">
+<h2 id="ex">A hole and a pin, worked out</h2>
+<figure class="fig"><img src="/assets/gdt/fig-mmc-lmc.png" alt="Hole Ø.281 ±.005 at MMC .276 and LMC .286; pin Ø.250 ±.003 at MMC .253 and LMC .247" width="1000" loading="lazy"><figcaption>MMC is the most material on the part: the smallest hole, the largest pin (size differences enlarged; book p. 18).</figcaption></figure>
+<div class="tablewrap"><table class="t">
+<tr><th>Feature</th><th>MMC</th><th>LMC</th></tr>
+<tr><td>Hole Ø.281 ±.005</td><td>Ø.276 (smallest hole)</td><td>Ø.286 (largest hole)</td></tr>
+<tr><td>Pin Ø.250 ±.003</td><td>Ø.253 (largest pin)</td><td>Ø.247 (smallest pin)</td></tr>
+</table></div>
+<p><b>Try it:</b> hole Ø.375 ±.004 and pin Ø.250 −.002/−.006. Write the MMC and LMC of each.<br>
+<span class="muted">Answers: hole MMC .371, LMC .379; pin MMC .248, LMC .244.</span> <span class="src">Book p. 19</span></p>
+</section>
+
+<section aria-labelledby="when">
+<h2 id="when">When each one is used, and how it is checked</h2>
+<div class="tablewrap"><table class="t">
+<tr><th>In the frame</th><th>Meaning</th><th>Typical use</th><th>How it is checked</th></tr>
+<tr><td>Ⓜ MMC</td><td>Tolerance stated at MMC; grows as the feature leaves MMC</td><td>Clearance: bolts, pins, assembly</td><td>A fixed-size functional gauge can accept the part, or measure size and location and add the bonus</td></tr>
+<tr><td>Ⓛ LMC</td><td>Tolerance stated at LMC; grows as the feature leaves LMC</td><td>Minimum wall or edge distance</td><td>No hard gauge: measure size and location (CMM or open setup) and add the bonus from LMC</td></tr>
+<tr><td>none (RFS)</td><td>Same tolerance at any size</td><td>Centering and alignment: bearing bores, fits</td><td>Measure; the tolerance never changes. Find the actual axis or center plane (CMM fit, expanding pin)</td></tr>
+</table></div>
+<p>With no modifier, a tolerance in a frame applies RFS and a datum reference applies RMB. Ⓜ or Ⓛ must be shown to apply, and only on features of size. <span class="src">Book pp. 18–19</span></p>
+</section>
+
+<section aria-labelledby="bonus">
+<h2 id="bonus">Bonus tolerance</h2>
+<p>With Ⓜ, the stated tolerance applies when the feature is at MMC. As its actual mating size moves away from MMC, the allowed tolerance grows by the same amount. <span class="src">Book p. 20</span></p>
+<ul>
+<li>Hole: bonus = actual mating size − MMC</li>
+<li>Pin: bonus = MMC − actual mating size</li>
+<li>Allowed tolerance = stated tolerance + bonus</li>
+</ul>
+<figure class="fig"><img src="/assets/gdt/fig-bonus-graph.png" alt="Graph: allowed position tolerance grows from Ø.010 at hole size .276 to Ø.020 at .286; RFS stays at Ø.010" width="1000" loading="lazy"><figcaption>Bonus tolerance: the allowed position grows from Ø.010 at MMC to Ø.020 at LMC; at RFS it stays Ø.010 (book p. 20).</figcaption></figure>
+<p>Example: 4X holes Ø.281 ±.005, position Ø.010 at MMC (MMC = .276).</p>
+<div class="tablewrap"><table class="t">
+<tr><th>Hole size</th><th>Bonus</th><th>Allowed position</th></tr>
+<tr><td>.276 (MMC)</td><td>.000</td><td>Ø.010</td></tr>
+<tr><td>.279</td><td>.003</td><td>Ø.013</td></tr>
+<tr><td>.281</td><td>.005</td><td>Ø.015</td></tr>
+<tr><td>.286 (LMC)</td><td>.010</td><td>Ø.020</td></tr>
+</table></div>
+<p class="src">Book p. 20</p>
+</section>
+
+<section aria-labelledby="per">
+<h2 id="per">Per hole, every time</h2>
+<ol class="steps">
+<li>Measure the actual mating size of the hole: the largest gauge pin that goes in the full depth.</li>
+<li>Bonus = actual mating size − MMC (.276 here).</li>
+<li>Allowed = stated tolerance + bonus.</li>
+<li>Measure the position and compare it with the allowed value for <i>that</i> hole.</li>
+</ol>
+<p>A hole that takes a .280 pin is allowed Ø.014. A measured position of Ø.013 passes; the same Ø.013 would fail at RFS, where the limit is Ø.010 at any size. Bonus belongs to each hole on its own and is not shared. <span class="src">Book p. 21</span></p>
+</section>
+
+<section class="watch" aria-labelledby="mistakes">
+<h2 id="mistakes">Common mistakes</h2>
+<ul>
+<li><b>Taking MMC as "the biggest number".</b> For a hole, MMC is the smallest size. <span class="src">p. 19</span></li>
+<li><b>Putting Ⓜ on a flat surface.</b> Only a feature of size has an MMC. <span class="src">p. 19</span></li>
+<li><b>Using a two-point bore-gauge reading for the bonus.</b> A tapered, bent or out-of-round hole has a smaller mating size than its bore-gauge reading. <span class="src">p. 21</span></li>
+<li><b>Taking a bonus with no Ⓜ or Ⓛ in the frame.</b> RFS has no bonus. <span class="src">p. 21</span></li>
+</ul>
+</section>
+
+<section aria-labelledby="vid">
+<h2 id="vid">Watch it</h2>
+<div class="short"><div class="player"><button type="button" data-yt="9-XA3UDkGQY" aria-label="Play: MMC vs LMC on a Pin and a Hole: Save This (loads the YouTube player)"><img src="/assets/posters/SC-02.jpg" alt="" width="270" height="480" loading="lazy"><span class="play" aria-hidden="true"></span></button></div><div><h3>MMC vs LMC on a Pin and a Hole: Save This</h3><p>MMC and LMC on a pin and a hole, in one card.</p><p class="muted">The player loads from YouTube only when you press play.</p></div></div>
+</section>
+
+<section class="bookbox" aria-label="The book"><img src="/assets/book-cover.jpg" alt="Cover of The Machinist GD&amp;T Handbook" width="480" height="742" loading="lazy"><div><h2>Go deeper in the book</h2><p>This guide is drawn from pp. 18–21 of <b>The Machinist GD&amp;T Handbook</b>: every control on a READ IT page and a CHECK IT page, with the setup, the steps, what passes and what to record.</p><div class="btnrow"><a class="btn small" href="/book/">About the book</a><a class="btn small book" href="https://www.amazon.com/dp/B0HTCNXJMV" rel="noopener">See it on Amazon &rarr;</a></div></div></section>
+<section class="related" aria-labelledby="rel"><h2 id="rel">More shop-floor GD&amp;T guides</h2><ul><li><a href="/gdt/flatness-vs-parallelism/">Flatness vs parallelism</a></li><li><a href="/gdt/datum-reference-frame/">Datum reference frame (3-2-1)</a></li><li><a href="/gdt/feature-control-frame/">How to read a feature control frame</a></li><li><a href="/gdt/concentricity/">Concentricity (removed in 2018)</a></li><li><a href="/gdt/">GD&amp;T symbols chart</a></li></ul></section>
+<p class="src">By Rodolfo T. Silva, author of The Machinist GD&amp;T Handbook. Based on ASME Y14.5-2018, explained in our own words; not affiliated with or endorsed by ASME. Example parts are teaching parts. Check critical work against the governing drawing and the standard. Updated 2026-12-18.</p>
+</article>
+<footer>
+    <p>Contact: <a href="mailto:hello@printtopart.net">hello@printtopart.net</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+    <p>© 2026 Print to Part</p>
+    <p class="ai">AI narration. The host is AI-generated.</p>
+  </footer>
+</main>
+<script>
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-yt]');
+    if (!b) return;
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + b.getAttribute('data-yt') + '?autoplay=1&rel=0';
+    f.title = b.getAttribute('aria-label').replace(' (loads the YouTube player)', '');
+    f.allow = 'autoplay; encrypted-media; picture-in-picture';
+    f.allowFullscreen = true;
+    var p = b.parentNode; p.innerHTML = ''; p.appendChild(f);
+  });
+</script>
+</body>
+</html>

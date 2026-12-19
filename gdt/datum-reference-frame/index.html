@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datum Reference Frame in GD&amp;T: Datums A-B-C and the 3-2-1 Rule</title>
+<meta name="description" content="What a datum reference frame is, how datums A, B and C stop the six degrees of freedom (3-2-1), and how to set it up on a surface plate, a machine and a CMM.">
+<link rel="canonical" href="https://printtopart.net/gdt/datum-reference-frame/">
+<meta property="og:title" content="Datum Reference Frame in GD&amp;T: Datums A-B-C and the 3-2-1 Rule">
+<meta property="og:description" content="What a datum reference frame is, how datums A, B and C stop the six degrees of freedom (3-2-1), and how to set it up on a surface plate, a machine and a CMM.">
+<meta property="og:url" content="https://printtopart.net/gdt/datum-reference-frame/">
+<meta property="og:image" content="https://printtopart.net/assets/gdt/fig-drf-3d.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Print to Part">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1F2A44">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Datum reference frame: datums A, B, C and the 3-2-1 rule","description":"What a datum reference frame is, how datums A, B and C stop the six degrees of freedom (3-2-1), and how to set it up on a surface plate, a machine and a CMM.","image":"https://printtopart.net/assets/gdt/fig-drf-3d.png","author":{"@type":"Person","name":"Rodolfo T. Silva","url":"https://rodolfosilva.engineer"},"publisher":{"@id":"https://printtopart.net/#org"},"datePublished":"2026-12-18","dateModified":"2026-12-18","mainEntityOfPage":"https://printtopart.net/gdt/datum-reference-frame/","about":["Datum reference frame","Datum","Degrees of freedom"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://printtopart.net/"},{"@type":"ListItem","position":2,"name":"GD&T guides","item":"https://printtopart.net/gdt/"},{"@type":"ListItem","position":3,"name":"Datum reference frame (3-2-1)","item":"https://printtopart.net/gdt/datum-reference-frame/"}]},{"@type":"Organization","@id":"https://printtopart.net/#org","name":"Print to Part","url":"https://printtopart.net/","logo":"https://printtopart.net/assets/logo.png","sameAs":["https://www.youtube.com/@printtopartshorts","https://www.instagram.com/printtopartshorts/","https://www.facebook.com/printtopartshorts","https://www.tiktok.com/@printtopartshorts","https://www.threads.com/@printtopartshorts","https://www.linkedin.com/company/printtopartshorts"]}]}</script>
+<style>
+  :root {
+    --navy: #1F2A44; --panel: #141B2D; --bg: #E9EDF3; --grid: #DDE3EB; --ink: #1F2A44;
+    --muted: #4E5B72; --card: #FFFFFF; --line: #CDD5E0; --yellow: #FFD23F;
+    --gdt: #2D7FF9; --setup: #F28C28; --gcode: #2FB36D; --cam: #8E44AD;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0F1524; --grid: #18213A; --ink: #E9EDF3; --muted: #AFBACA; --card: #141B2D; --line: #26304A; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; color: var(--ink); line-height: 1.55;
+    font-family: Bahnschrift, "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg);
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 48px 0 24px; display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+  header img { width: 88px; height: 88px; border-radius: 18px; box-shadow: 0 2px 10px rgba(20,27,45,.25); }
+  h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1; margin: 0; letter-spacing: .01em; }
+  .tag { margin: 6px 0 0; color: var(--muted); font-size: 1.1rem; }
+  .intro { font-size: 1.15rem; max-width: 62ch; margin: 8px 0 20px; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 28px; padding: 0; list-style: none; }
+  .chips li { padding: 4px 14px; border-radius: 999px; font-weight: 700; font-size: .9rem; letter-spacing: .04em; }
+  .c-gdt { background: var(--gdt); color: #fff; } .c-setup { background: var(--setup); color: var(--navy); }
+  .c-gcode { background: var(--gcode); color: var(--navy); } .c-cam { background: var(--cam); color: #fff; }
+  .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 40px; }
+  .btn.soc { flex-direction: row; align-items: center; gap: 14px; }
+  .btn.soc svg { width: 28px; height: 28px; flex: none; fill: currentColor; }
+  .btn.soc span { display: flex; flex-direction: column; gap: 2px; }
+  .btn {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-decoration: none;
+    background: var(--navy); color: #fff; padding: 14px 18px; border-radius: 12px; font-weight: 700;
+    border: 1px solid var(--navy); transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .btn:hover, .btn:focus-visible { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(20,27,45,.3); }
+  .btn small { font-weight: 400; opacity: .85; font-size: .85rem; }
+  .btn.inline { display: inline-flex; flex-direction: row; align-items: center; }
+  .btn.book { background: var(--yellow); color: var(--navy); border-color: var(--yellow); }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin-bottom: 24px; }
+  h2 { margin: 0 0 12px; font-size: 1.5rem; }
+  h3 { margin: 0 0 10px; font-size: 1.2rem; }
+  .grid2 { display: grid; grid-template-columns: minmax(0, 300px) 1fr; gap: 24px; align-items: center; }
+  @media (max-width: 640px) { .grid2 { grid-template-columns: 1fr; } }
+  .player { position: relative; aspect-ratio: 9 / 16; width: 100%; max-width: 300px; border-radius: 12px; overflow: hidden; background: var(--panel); }
+  .player button { all: unset; cursor: pointer; position: absolute; inset: 0; display: block; }
+  .player img, .player iframe { width: 100%; height: 100%; object-fit: cover; border: 0; display: block; }
+  .play { position: absolute; left: 50%; top: 50%; width: 72px; height: 72px; margin: -36px 0 0 -36px; border-radius: 50%;
+          background: rgba(20,27,45,.82); display: grid; place-items: center; }
+  .play::after { content: ""; border-left: 22px solid #fff; border-top: 14px solid transparent; border-bottom: 14px solid transparent; margin-left: 6px; }
+  .player button:focus-visible .play { outline: 3px solid var(--yellow); outline-offset: 3px; }
+  .book-img { width: 100%; max-width: 240px; height: auto; border-radius: 6px; box-shadow: 0 6px 18px rgba(20,27,45,.3); }
+  .muted { color: var(--muted); }
+  footer { padding: 16px 0 48px; font-size: .92rem; color: var(--muted); }
+  footer p { margin: 6px 0; }
+  footer .ai { font-size: .78rem; opacity: .8; }
+  .cta { display: grid; grid-template-columns: 120px 1fr; gap: 20px; align-items: center; text-decoration: none;
+         background: var(--card); border: 3px solid var(--yellow); border-radius: 16px; padding: 18px 20px; margin: 0 0 28px;
+         box-shadow: 0 4px 16px rgba(20,27,45,.18); transition: transform .12s ease, box-shadow .12s ease; }
+  .cta:hover, .cta:focus-visible { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(20,27,45,.28); }
+  .cta img { width: 120px; height: auto; border-radius: 4px; box-shadow: 0 4px 12px rgba(20,27,45,.3); }
+  .cta-text { display: flex; flex-direction: column; gap: 6px; }
+  .cta-kicker { font-weight: 700; font-size: 1.05rem; color: var(--muted); }
+  .cta-title { font-weight: 800; font-size: clamp(1.4rem, 4vw, 1.9rem); line-height: 1.15; }
+  .cta-body { font-size: .98rem; }
+  .cta-btn { align-self: flex-start; margin-top: 4px; background: var(--yellow); color: var(--navy); font-weight: 800;
+             padding: 10px 18px; border-radius: 10px; }
+  @media (max-width: 520px) { .cta { grid-template-columns: 84px 1fr; gap: 14px; } .cta img { width: 84px; } .cta-body { display: none; } }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  .cards a { display: block; text-decoration: none; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .cards a b { display: block; font-size: 1.05rem; margin-bottom: 4px; }
+  .cards a span { color: var(--muted); font-size: .93rem; }
+
+  .top { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 22px 0 6px; }
+  .brand { display: flex; gap: 10px; align-items: center; text-decoration: none; font-weight: 700; font-size: 1.2rem; }
+  .brand img { width: 40px; height: 40px; border-radius: 9px; }
+  .topnav { display: flex; gap: 6px 16px; flex-wrap: wrap; font-weight: 700; }
+  .topnav a { text-decoration: none; } .topnav a:hover { text-decoration: underline; }
+  .crumbs { font-size: .9rem; color: var(--muted); margin: 10px 0 0; }
+  .crumbs a { color: var(--muted); }
+  article h1 { font-size: clamp(1.9rem, 5vw, 2.7rem); line-height: 1.1; margin: 14px 0 10px; }
+  .lede { font-size: 1.15rem; max-width: 68ch; }
+  .answer { border-left: 6px solid var(--gdt); }
+  article section { max-width: 100%; }
+  article p, article li { max-width: 72ch; }
+  figure.fig { margin: 16px 0; }
+  figure.fig img { width: 100%; max-width: 640px; height: auto; background: #fff; border-radius: 10px; border: 1px solid var(--line); display: block; }
+  figure.fig figcaption { font-size: .9rem; color: var(--muted); margin-top: 6px; max-width: 640px; }
+  table.t { border-collapse: collapse; width: 100%; font-size: .97rem; margin: 10px 0; }
+  table.t th, table.t td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  table.t th { background: var(--navy); color: #fff; }
+  .tablewrap { overflow-x: auto; }
+  td.sym svg { width: 28px; height: 28px; display: block; color: var(--ink); }
+  tr.fam td { background: var(--bg); font-weight: 800; letter-spacing: .03em; }
+  ol.steps li { margin-bottom: 6px; }
+  .watch { border-left: 6px solid #D64545; }
+  .src { font-size: .9rem; color: var(--muted); }
+  .bookbox { display: grid; grid-template-columns: 110px 1fr; gap: 18px; align-items: center; border: 3px solid var(--yellow); }
+  .bookbox img { width: 110px; height: auto; border-radius: 4px; box-shadow: 0 4px 12px rgba(20,27,45,.3); }
+  .btnrow { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+  .btn.small { padding: 9px 14px; display: inline-flex; flex-direction: row; }
+  .related ul { columns: 2; padding-left: 18px; } @media (max-width: 560px) { .related ul { columns: 1; } }
+  .short { display: grid; grid-template-columns: 180px 1fr; gap: 18px; align-items: center; }
+  .short .player { max-width: 180px; } .short .play { width: 52px; height: 52px; margin: -26px 0 0 -26px; }
+  @media (max-width: 520px) { .bookbox, .short { grid-template-columns: 1fr; } }
+  .hero { display: grid; grid-template-columns: 220px 1fr; gap: 26px; align-items: center; }
+  .hero img { width: 100%; max-width: 220px; height: auto; border-radius: 6px; box-shadow: 0 6px 18px rgba(20,27,45,.3); }
+  @media (max-width: 620px) { .hero { grid-template-columns: 1fr; } }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  .cards a { display: block; text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .cards a b { display: block; font-size: 1.05rem; margin-bottom: 4px; }
+  .cards a span { color: var(--muted); font-size: .93rem; }
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="top"><a class="brand" href="/"><img src="/assets/logo.png" alt="" width="40" height="40">Print to Part</a><nav class="topnav" aria-label="Site"><a href="/gdt/">GD&amp;T guides</a><a href="/book/">The book</a><a href="/videos.html">Videos</a></nav></div><p class="crumbs"><a href="/">Home</a> › <a href="/gdt/">GD&amp;T guides</a> › <a href="/gdt/datum-reference-frame/">Datum reference frame (3-2-1)</a></p>
+<article>
+<h1>Datum reference frame: datums A, B, C and the 3-2-1 rule</h1>
+
+<p class="lede">A datum reference frame is three perpendicular planes set up from the datums in a feature control frame, in the order they are listed. With datums A, B and C, it holds the part still in all six ways it could move, so every measurement starts from the same place.</p>
+
+<section class="answer" aria-labelledby="short">
+<h2 id="short">The short answer</h2>
+<ul>
+<li>A free part can move 6 ways: slide along X, Y and Z, and turn about X, Y and Z. These are its six degrees of freedom.</li>
+<li>The <b>primary</b> datum (the part sits on it, at least 3 high points) stops 3 of them: 1 slide and 2 turns.</li>
+<li>The <b>secondary</b> datum (the part is pushed against it, at least 2 points) stops 2 more: 1 slide and 1 turn.</li>
+<li>The <b>tertiary</b> datum (against a stop, 1 point) stops the last slide. Total: 6.</li>
+</ul>
+<p>That 3 + 2 + 1 contact pattern is what shops call the 3-2-1 rule. <span class="src">Book pp. 26–27, 88</span></p>
+</section>
+
+<section aria-labelledby="words">
+<h2 id="words">Datum feature, simulator, datum: three different things</h2>
+<ul>
+<li>The <b>datum feature</b> is the real surface on the part, never perfectly flat.</li>
+<li>The <b>datum feature simulator</b> is the precise tool it rests on: a surface plate, angle plate, pin or chuck.</li>
+<li>The <b>datum</b> is the exact plane, axis or point that the simulator defines. You measure from it, not from the bumpy face.</li>
+</ul>
+<p>On the drawing, a datum feature is marked with a capital letter in a box joined to a triangle. The letters I, O and Q are not used. A triangle on the surface makes the datum a plane from that surface; a triangle lined up with a size dimension makes the datum the axis or center plane of that feature of size. <span class="src">Book p. 24</span></p>
+</section>
+
+<section aria-labelledby="dof">
+<h2 id="dof">Six degrees of freedom</h2>
+<figure class="fig"><img src="/assets/gdt/fig-dof-3d.png" alt="Block with X, Y and Z axes: three moves along the axes and three turns about them" width="1000" loading="lazy"><figcaption>Six degrees of freedom: 3 moves and 3 turns (book p. 26).</figcaption></figure>
+<div class="tablewrap"><table class="t">
+<tr><th>Datum (flat face)</th><th>Contact</th><th>Stops</th><th>Running total</th></tr>
+<tr><td>Primary A</td><td>Sits on it, 3 high points or more</td><td>1 slide + 2 turns</td><td>3</td></tr>
+<tr><td>Secondary B</td><td>Pushed against it, 2 points or more</td><td>1 slide + 1 turn</td><td>5</td></tr>
+<tr><td>Tertiary C</td><td>Against a stop, 1 point</td><td>1 slide</td><td>6</td></tr>
+</table></div>
+<p>A cylinder used as the primary datum gives an axis and stops 4: two slides and two turns. Turning about the axis and sliding along it stay free until other datums stop them. <span class="src">Book p. 26</span></p>
+</section>
+
+<section aria-labelledby="setup">
+<h2 id="setup">The frame order is the setup order</h2>
+<figure class="fig"><img src="/assets/gdt/fig-drf-3d.png" alt="Base plate on a surface plate (datum A, 3 points), against an angle plate (datum B, 2 points) and a stop (datum C, 1 point)" width="1000" loading="lazy"><figcaption>A datum reference frame on the surface plate: A = plate (3 points), B = angle plate (2 points), C = stop (1 point).</figcaption></figure>
+<ol class="steps">
+<li>Seat the part on the primary datum A.</li>
+<li>Slide it against the secondary datum B.</li>
+<li>Push it to the tertiary datum C.</li>
+<li>Zero your measurements from these three planes, not from the part's edges.</li>
+</ol>
+<div class="tablewrap"><table class="t">
+<tr><th>Where</th><th>A</th><th>B</th><th>C</th></tr>
+<tr><td>Surface plate</td><td>The plate</td><td>Angle plate</td><td>Stop</td></tr>
+<tr><td>Machine</td><td>Vise floor or table</td><td>Fixed jaw</td><td>Stop</td></tr>
+<tr><td>CMM</td><td>Plane</td><td>Line</td><td>Point</td></tr>
+</table></div>
+<p>Clean and deburr the datum features and the simulators first, and check that the part does not rock. If it does, follow the inspection plan; don't shim it. <span class="src">Book pp. 25, 27</span></p>
+</section>
+
+<section aria-labelledby="order">
+<h2 id="order">Why A | B | C is not the same as A | C | B</h2>
+<figure class="fig"><img src="/assets/gdt/fig-datum-order.png" alt="Top views of the same plate set up A|B|C (hole on target) and A|C|B (same hole off target)" width="1000" loading="lazy"><figcaption>Same part, two datum orders: A | B | C puts the hole on target, A | C | B moves it off (corner error enlarged; book p. 13).</figcaption></figure>
+<p>The letters don't set the order; their position in the frame does. If the corner between B and C is not square, the two setups touch the part at different points, and the same hole measures on target in one and off target in the other. <span class="src">Book p. 13</span></p>
+</section>
+
+<section class="watch" aria-labelledby="mistakes">
+<h2 id="mistakes">Common mistakes</h2>
+<ul>
+<li><b>Calling the surface "the datum".</b> The datum is the exact plane from the simulator. <span class="src">p. 25</span></li>
+<li><b>Setting up in alphabetical order.</b> Follow the frame, left to right. <span class="src">p. 13</span></li>
+<li><b>Aligning the CMM in a different order than the frame.</b> The results change. <span class="src">p. 27</span></li>
+<li><b>Adding a datum that is not in the frame.</b> If only A and B are named, the control does not need the third direction stopped. <span class="src">p. 27</span></li>
+</ul>
+<p class="muted">Shop practice, not a rule of the standard: keep the simulator's own error to a small part, about 10%, of the tolerance being checked. <span class="src">Book p. 25</span></p>
+</section>
+
+<section class="bookbox" aria-label="The book"><img src="/assets/book-cover.jpg" alt="Cover of The Machinist GD&amp;T Handbook" width="480" height="742" loading="lazy"><div><h2>Go deeper in the book</h2><p>This guide is drawn from pp. 13 and 24–27 of <b>The Machinist GD&amp;T Handbook</b>: every control on a READ IT page and a CHECK IT page, with the setup, the steps, what passes and what to record.</p><div class="btnrow"><a class="btn small" href="/book/">About the book</a><a class="btn small book" href="https://www.amazon.com/dp/B0HTCNXJMV" rel="noopener">See it on Amazon &rarr;</a></div></div></section>
+<section class="related" aria-labelledby="rel"><h2 id="rel">More shop-floor GD&amp;T guides</h2><ul><li><a href="/gdt/flatness-vs-parallelism/">Flatness vs parallelism</a></li><li><a href="/gdt/mmc-vs-lmc-bonus-tolerance/">MMC vs LMC and bonus tolerance</a></li><li><a href="/gdt/feature-control-frame/">How to read a feature control frame</a></li><li><a href="/gdt/concentricity/">Concentricity (removed in 2018)</a></li><li><a href="/gdt/">GD&amp;T symbols chart</a></li></ul></section>
+<p class="src">By Rodolfo T. Silva, author of The Machinist GD&amp;T Handbook. Based on ASME Y14.5-2018, explained in our own words; not affiliated with or endorsed by ASME. Example parts are teaching parts. Check critical work against the governing drawing and the standard. Updated 2026-12-18.</p>
+</article>
+<footer>
+    <p>Contact: <a href="mailto:hello@printtopart.net">hello@printtopart.net</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+    <p>© 2026 Print to Part</p>
+    <p class="ai">AI narration. The host is AI-generated.</p>
+  </footer>
+</main>
+<script>
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-yt]');
+    if (!b) return;
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + b.getAttribute('data-yt') + '?autoplay=1&rel=0';
+    f.title = b.getAttribute('aria-label').replace(' (loads the YouTube player)', '');
+    f.allow = 'autoplay; encrypted-media; picture-in-picture';
+    f.allowFullscreen = true;
+    var p = b.parentNode; p.innerHTML = ''; p.appendChild(f);
+  });
+</script>
+</body>
+</html>

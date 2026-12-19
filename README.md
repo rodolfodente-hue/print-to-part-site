@@ -6,3 +6,5 @@ Domain: printtopart.net (Cloudflare Registrar + DNS, records DNS-only: 4 A recor
 Edit `index.html`, commit, push: Pages redeploys in about a minute.
 
 Videos page (`videos.html`, D-131 in the private repo): built by `06-publish/make_videos_page.py` in `print-to-part` from the YouTube list (`09-youtube-api/yt_list.py`, run on the Mac). Public videos only; categories appear once they have one. Posters in `assets/posters/` are frames of our own finals; YouTube's player loads only on click. Rebuilt weekly.
+
+SEO pages (D-137 in the private repo, 2026-12-18): `book/` (the book page) and `gdt/` (symbols chart hub + topic guides) are built by `07-marketing/seo/make_site_pages.py` in `print-to-part`, which also writes `sitemap.xml`, `robots.txt` and the canonical/og/JSON-LD tags of the four older pages; run `07-marketing/seo/check_site.py` after any edit. Figures in `assets/gdt/` are the book's own art (`make_site_figures.py`). `google648bf12495987d45.html` verifies Search Console (keep it).
