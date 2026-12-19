@@ -22,6 +22,7 @@
     --navy: #1F2A44; --panel: #141B2D; --bg: #E9EDF3; --grid: #DDE3EB; --ink: #1F2A44;
     --muted: #4E5B72; --card: #FFFFFF; --line: #CDD5E0; --yellow: #FFD23F;
     --gdt: #2D7FF9; --setup: #F28C28; --gcode: #2FB36D; --cam: #8E44AD;
+    --kindle: #F28C28; --paperback: #1F2A44; --hardcover: #8FC1F2;
   }
   @media (prefers-color-scheme: dark) {
     :root { --bg: #0F1524; --grid: #18213A; --ink: #E9EDF3; --muted: #AFBACA; --card: #141B2D; --line: #26304A; }
@@ -59,6 +60,14 @@
   .btn small { font-weight: 400; opacity: .85; font-size: .85rem; }
   .btn.inline { display: inline-flex; flex-direction: row; align-items: center; }
   .btn.book { background: var(--yellow); color: var(--navy); border-color: var(--yellow); }
+  .btnrow { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+  .btn.small { padding: 9px 14px; display: inline-flex; flex-direction: row; }
+  .btn.kindle { background: var(--kindle); color: var(--navy); border-color: var(--kindle); }
+  .btn.paperback { background: var(--paperback); color: #fff; border-color: var(--paperback); }
+  .btn.hardcover { background: var(--hardcover); color: var(--navy); border-color: var(--hardcover); }
+  .btn.outline { background: transparent; color: var(--ink); border-color: var(--ink); }
+  @media (prefers-color-scheme: dark) { .btn.paperback { border-color: #AFBACA; } }
+  .disclose { font-size: .8rem; color: var(--muted); margin: 8px 0 0; }
   section { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin-bottom: 24px; }
   h2 { margin: 0 0 12px; font-size: 1.5rem; }
   h3 { margin: 0 0 10px; font-size: 1.2rem; }
@@ -85,6 +94,7 @@
   .cta-kicker { font-weight: 700; font-size: 1.05rem; color: var(--muted); }
   .cta-title { font-weight: 800; font-size: clamp(1.4rem, 4vw, 1.9rem); line-height: 1.15; }
   .cta-body { font-size: .98rem; }
+  .cta-title a { color: inherit; text-decoration: none; } .cta-title a:hover { text-decoration: underline; }
   .cta-btn { align-self: flex-start; margin-top: 4px; background: var(--yellow); color: var(--navy); font-weight: 800;
              padding: 10px 18px; border-radius: 10px; }
   @media (max-width: 520px) { .cta { grid-template-columns: 84px 1fr; gap: 14px; } .cta img { width: 84px; } .cta-body { display: none; } }
@@ -104,15 +114,20 @@
     </div>
   </header>
 
-  <a class="cta" href="https://www.amazon.com/dp/B0HTCNXJMV" rel="noopener" aria-labelledby="book">
-    <img src="assets/book-cover.jpg" alt="Cover of The Machinist GD&amp;T Handbook" width="480" height="742">
+  <div class="cta" role="region" aria-labelledby="book">
+    <a href="/book/"><img src="assets/book-cover.jpg" alt="Cover of The Machinist GD&amp;T Handbook (about the book)" width="480" height="742"></a>
     <span class="cta-text">
       <span class="cta-kicker">Stop guessing at GD&amp;T callouts.</span>
-      <span class="cta-title" id="book">The Machinist GD&amp;T Handbook</span>
+      <span class="cta-title" id="book"><a href="/book/">The Machinist GD&amp;T Handbook</a></span>
       <span class="cta-body">How to read, apply and inspect GD&amp;T on the shop floor. Every geometric characteristic symbol, shown on typical shop parts. Covers the ASME Y14.5-2018 standard (inch).</span>
-      <span class="cta-btn">Get the book on Amazon &rarr;</span>
+      <span class="btnrow">
+        <a class="btn small kindle" href="https://link.amazon/B004DdERd" rel="sponsored noopener">Kindle</a>
+        <a class="btn small paperback" href="https://link.amazon/B004DdERd" rel="sponsored noopener">Paperback</a>
+        <a class="btn small hardcover" href="https://link.amazon/B004DdERd" rel="sponsored noopener">Hardcover</a>
+      </span>
+      <span class="disclose">As an Amazon Associate I earn from qualifying purchases.</span>
     </span>
-  </a>
+  </div>
 
   <p class="intro">Short videos for machinists, CNC operators and students: shop-floor GD&amp;T, machine setup and G-code, each explained in under 45 seconds. New content every day.</p>
   <ul class="chips" aria-label="Series">
@@ -145,6 +160,8 @@
       </div>
     </div>
   </section>
+
+
 
 
 
