@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Videos: Print to Part shorts by category</title>
-<meta name="description" content="Every Print to Part short by category: GD&amp;T, machine setup, G-code, CAM, Shop Cards and Shop Floor 3D. Each one under 45 seconds.">
+<meta name="description" content="Every Print to Part short by category: GD&amp;T, machine setup, G-code, CAM, Shop Cards, Shop Floor 3D and Shop Talk Toon. Each one under 45 seconds.">
 <link rel="canonical" href="https://printtopart.net/videos.html">
 <meta property="og:url" content="https://printtopart.net/videos.html">
 <meta property="og:site_name" content="Print to Part">
@@ -143,13 +143,23 @@
   .vidbox .player { max-width: 200px; margin-bottom: 10px; }
   .vidbox .play { width: 56px; height: 56px; margin: -28px 0 0 -28px; }
   .vidbox .play::after { border-left-width: 18px; border-top-width: 11px; border-bottom-width: 11px; margin-left: 5px; }
+  .soctiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0 0; }
+  @media (max-width: 640px) { .soctiles { grid-template-columns: repeat(2, 1fr); } }
+  .soctiles a { display: flex; gap: 12px; align-items: center; text-decoration: none; background: var(--navy); color: #fff;
+                border-radius: 12px; padding: 11px 14px; transition: transform .12s ease, box-shadow .12s ease; }
+  .soctiles a:hover, .soctiles a:focus-visible { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(20,27,45,.3); }
+  .soctiles svg { width: 24px; height: 24px; flex: none; fill: currentColor; }
+  .soctiles span { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+  .soctiles small { font-size: .78rem; opacity: .8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .soctiles ~ footer .social { display: none; }
   .social { display: flex; gap: 10px; margin: 0 0 14px; }
   .social a { width: 38px; height: 38px; border-radius: 10px; background: var(--navy); color: #fff; display: grid; place-items: center; }
   .social a:hover { background: var(--gdt); }
   .social svg { width: 20px; height: 20px; fill: currentColor; }
 
-  :root { --cards: #FFD23F; --three: #19A7B8; }
+  :root { --cards: #FFD23F; --three: #19A7B8; --toon: #F28C38; }
   .c-cards { background: var(--cards); color: var(--navy); } .c-3d { background: var(--three); color: var(--navy); }
+  .c-toon { background: var(--toon); color: var(--navy); }
   .top + h1 { margin-top: 18px; }
   .cats a { text-decoration: none; }
   .cat h2 { display: flex; align-items: center; gap: 10px; }
@@ -180,7 +190,7 @@ document.addEventListener('click', function (e) {
   <div class="top"><a class="brand" href="/"><img src="/assets/logo.png" alt="" width="40" height="40">Print to Part</a><nav class="topnav" aria-label="Site"><a href="/gdt/">GD&amp;T guides</a><a href="/book/">The book</a><a href="/videos.html">Videos</a></nav></div>
   <h1>Videos</h1>
   <p class="intro">Every short by category, each under 45 seconds. New ones are added every week.</p>
-  <ul class="chips cats" aria-label="Categories"><li class="c-gdt"><a href="#gdt">GD&amp;T</a></li><li class="c-setup"><a href="#setup">Machine Setup</a></li><li class="c-cards"><a href="#cards">Shop Cards</a></li><li class="c-3d"><a href="#3d">Shop Floor 3D</a></li></ul>
+  <ul class="chips cats" aria-label="Categories"><li class="c-gdt"><a href="#gdt">GD&amp;T</a></li><li class="c-setup"><a href="#setup">Machine Setup</a></li><li class="c-gcode"><a href="#gcode">G-Code</a></li><li class="c-cards"><a href="#cards">Shop Cards</a></li><li class="c-3d"><a href="#3d">Shop Floor 3D</a></li><li class="c-toon"><a href="#toon">Shop Talk Toon</a></li></ul>
 
   <section class="cat" aria-labelledby="gdt">
     <h2 id="gdt"><span class="c-gdt" aria-hidden="true"></span>GD&amp;T</h2>
@@ -201,12 +211,22 @@ document.addEventListener('click', function (e) {
     <p class="soon" hidden>New videos in this category are coming soon.</p>
   </section>
 
+  <section class="cat" aria-labelledby="gcode">
+    <h2 id="gcode"><span class="c-gcode" aria-hidden="true"></span>G-Code</h2>
+    <p class="muted">The codes that move the machine, and the mistakes that crash it.</p>
+    <div class="vids">
+      <figure class="vid" data-air="2026-12-16T23:00:07Z" hidden><div class="player"><button type="button" data-yt="k6LUR8Rg-HA" aria-label="Play: G90 vs G91: Same Line, Two Different Moves (loads the YouTube player)"><img src="assets/posters/PTP-03.jpg" alt="" width="270" height="480" loading="lazy"><span class="play" aria-hidden="true"></span></button></div><figcaption>G90 vs G91: Same Line, Two Different Moves</figcaption></figure>
+    </div>
+    <p class="soon" hidden>New videos in this category are coming soon.</p>
+  </section>
+
   <section class="cat" aria-labelledby="cards">
     <h2 id="cards"><span class="c-cards" aria-hidden="true"></span>Shop Cards</h2>
     <p class="muted">Quick reference cards: one idea per card.</p>
     <div class="vids">
       <figure class="vid" data-air="2026-12-07T23:00:39Z" hidden><div class="player"><button type="button" data-yt="HebXe3qCEEc" aria-label="Play: 12 GD&amp;T Symbols, 5 Families: Which Need a Datum? (loads the YouTube player)"><img src="assets/posters/SC-01.jpg" alt="" width="270" height="480" loading="lazy"><span class="play" aria-hidden="true"></span></button></div><figcaption>12 GD&amp;T Symbols, 5 Families: Which Need a Datum?</figcaption></figure>
       <figure class="vid" data-air="2026-12-14T23:00:25Z" hidden><div class="player"><button type="button" data-yt="9-XA3UDkGQY" aria-label="Play: MMC vs LMC on a Pin and a Hole: Save This (loads the YouTube player)"><img src="assets/posters/SC-02.jpg" alt="" width="270" height="480" loading="lazy"><span class="play" aria-hidden="true"></span></button></div><figcaption>MMC vs LMC on a Pin and a Hole: Save This</figcaption></figure>
+      <figure class="vid" data-air="2026-12-21T23:00:39Z" hidden><div class="player"><button type="button" data-yt="jSQEsR_dceI" aria-label="Play: Read This Print in 5 Steps (Plate, 4 Holes) (loads the YouTube player)"><img src="assets/posters/SC-03.jpg" alt="" width="270" height="480" loading="lazy"><span class="play" aria-hidden="true"></span></button></div><figcaption>Read This Print in 5 Steps (Plate, 4 Holes)</figcaption></figure>
     </div>
     <p class="soon" hidden>New videos in this category are coming soon.</p>
   </section>
@@ -216,6 +236,16 @@ document.addEventListener('click', function (e) {
     <p class="muted">Setups shown in 3D, step by step.</p>
     <div class="vids">
       <figure class="vid" data-air="2026-12-11T23:00:13Z" hidden><div class="player"><button type="button" data-yt="BAqpmpPsIoo" aria-label="Play: Indicate the Fixed Jaw, Not the Moving One (3D) (loads the YouTube player)"><img src="assets/posters/SF-01.jpg" alt="" width="270" height="480" loading="lazy"><span class="play" aria-hidden="true"></span></button></div><figcaption>Indicate the Fixed Jaw, Not the Moving One (3D)</figcaption></figure>
+      <figure class="vid" data-air="2026-12-18T23:00:25Z" hidden><div class="player"><button type="button" data-yt="xnJKYnVvHvU" aria-label="Play: Checking Flatness? Don&#x27;t Rest It on the Other Face (3D) (loads the YouTube player)"><img src="assets/posters/SF-02.jpg" alt="" width="270" height="480" loading="lazy"><span class="play" aria-hidden="true"></span></button></div><figcaption>Checking Flatness? Don&#x27;t Rest It on the Other Face (3D)</figcaption></figure>
+    </div>
+    <p class="soon" hidden>New videos in this category are coming soon.</p>
+  </section>
+
+  <section class="cat" aria-labelledby="toon">
+    <h2 id="toon"><span class="c-toon" aria-hidden="true"></span>Shop Talk Toon</h2>
+    <p class="muted">A cartoon shop talk about inspection and CNC setups.</p>
+    <div class="vids">
+      <figure class="vid" data-air="2026-12-21T02:09:03Z" hidden><div class="player"><button type="button" data-yt="J3RLD1Fs4SU" aria-label="Play: How to Check Circular Runout: V-Blocks, One Full Turn (loads the YouTube player)"><img src="assets/posters/ST-09.jpg" alt="" width="270" height="480" loading="lazy"><span class="play" aria-hidden="true"></span></button></div><figcaption>How to Check Circular Runout: V-Blocks, One Full Turn</figcaption></figure>
     </div>
     <p class="soon" hidden>New videos in this category are coming soon.</p>
   </section>
