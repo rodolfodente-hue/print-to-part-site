@@ -1,6 +1,6 @@
 # print-to-part-site resume
 
-Next action: on 2026-12-27, compare Amazon clicks by page (Meta Events Manager, `AmazonClick`) and trim what brings none; weekly Videos rebuild (T4) on 2026-12-21.
+Next action: on 2026-12-27, compare Amazon clicks by page (Meta Events Manager, `AmazonClick`) and trim what brings none; weekly Videos rebuild (print-to-part T4) next on 2026-12-28 (12-21 done, 3f5ee0e).
 
 Last update: 2026-12-19 19:06 New York, Claude Code (PC), wrap: /book/ keeps the colored Kindle/Paperback/Hardcover buttons, every other page the one "Get the book on Amazon" button (print-to-part D-150; commit 6043a21 says D-149, a number another session had taken). Earlier, 2026-12-19 19:00 New York, Claude Code (PC): book sales push (print-to-part D-148): social tiles under the home book box; guides get a book strip after "The short answer"; Book page trimmed to one buy button; phone buy bar. Earlier: 2026-12-19 18:51 New York, Claude Code (PC): home page redesigned to sell the book (print-to-part D-147): top bar, book hero with one "Get the book on Amazon" button, three path tiles, guide titles only, social icons in the footer; every page is light only (dark mode removed). The generators copy index.html's <style> and footer, so home-only CSS stays scoped (.hero, .paths, .list, .vidbox, .social). Before that, 18:41: Meta Pixel on every page (D-146).
 
