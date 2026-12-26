@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Videos: Print to Part shorts by category</title>
-<meta name="description" content="Every Print to Part short by category: GD&amp;T, machine setup, G-code, CAM, Shop Cards, Shop Floor 3D and Shop Talk Toon. Each one under 45 seconds.">
+<meta name="description" content="Every Print to Part short by category: GD&amp;T, machine setup, G-code, CAM, Shop Cards, Shop Floor 3D, Shop Talk Toon, Instrument Reading, Read the Print and Real Shop Footage. Each one under 45 seconds.">
 <link rel="canonical" href="https://printtopart.net/videos.html">
 <meta property="og:url" content="https://printtopart.net/videos.html">
 <meta property="og:site_name" content="Print to Part">
@@ -157,9 +157,10 @@
   .social a:hover { background: var(--gdt); }
   .social svg { width: 20px; height: 20px; fill: currentColor; }
 
-  :root { --cards: #FFD23F; --three: #19A7B8; --toon: #F28C38; }
+  :root { --cards: #FFD23F; --three: #19A7B8; --toon: #FF6B6B; --ir: #D6336C; --rp: #A0522D; --rf: #5A6878; }
   .c-cards { background: var(--cards); color: var(--navy); } .c-3d { background: var(--three); color: var(--navy); }
-  .c-toon { background: var(--toon); color: var(--navy); }
+  .c-toon { background: var(--toon); color: var(--navy); } .c-ir { background: var(--ir); color: #fff; }
+  .c-rp { background: var(--rp); color: #fff; } .c-rf { background: var(--rf); color: #fff; }
   .top + h1 { margin-top: 18px; }
   .cats a { text-decoration: none; }
   .cat h2 { display: flex; align-items: center; gap: 10px; }
@@ -190,7 +191,7 @@ document.addEventListener('click', function (e) {
   <div class="top"><a class="brand" href="/"><img src="/assets/logo.png" alt="" width="40" height="40">Print to Part</a><nav class="topnav" aria-label="Site"><a href="/gdt/">GD&amp;T guides</a><a href="/book/">The book</a><a href="/videos.html">Videos</a></nav></div>
   <h1>Videos</h1>
   <p class="intro">Every short by category, each under 45 seconds. New ones are added every week.</p>
-  <ul class="chips cats" aria-label="Categories"><li class="c-gdt"><a href="#gdt">GD&amp;T</a></li><li class="c-setup"><a href="#setup">Machine Setup</a></li><li class="c-gcode"><a href="#gcode">G-Code</a></li><li class="c-cards"><a href="#cards">Shop Cards</a></li><li class="c-3d"><a href="#3d">Shop Floor 3D</a></li><li class="c-toon"><a href="#toon">Shop Talk Toon</a></li></ul>
+  <ul class="chips cats" aria-label="Categories"><li class="c-gdt"><a href="#gdt">GD&amp;T</a></li><li class="c-setup"><a href="#setup">Machine Setup</a></li><li class="c-gcode"><a href="#gcode">G-Code</a></li><li class="c-cards"><a href="#cards">Shop Cards</a></li><li class="c-3d"><a href="#3d">Shop Floor 3D</a></li><li class="c-toon"><a href="#toon">Shop Talk Toon</a></li><li class="c-ir"><a href="#instruments">Instrument Reading</a></li><li class="c-rf"><a href="#footage">Real Shop Footage</a></li></ul>
 
   <section class="cat" aria-labelledby="gdt">
     <h2 id="gdt"><span class="c-gdt" aria-hidden="true"></span>GD&amp;T</h2>
@@ -198,6 +199,7 @@ document.addEventListener('click', function (e) {
     <div class="vids">
       <figure class="vid" data-air="2026-11-29T01:45:33Z" hidden><div class="player"><button type="button" data-yt="Ugs2i9soVoE" aria-label="Play: Flatness vs Parallelism: Not the Same Callout (loads the YouTube player)"><img src="assets/posters/PTP-01.jpg" alt="" width="270" height="480" loading="lazy"><span class="play" aria-hidden="true"></span></button></div><figcaption>Flatness vs Parallelism: Not the Same Callout</figcaption></figure>
       <figure class="vid" data-air="2026-12-03T23:00:03Z" hidden><div class="player"><button type="button" data-yt="8qtAOJDp6f4" aria-label="Play: Find Any GD&amp;T Symbol Fast: How This Handbook Works (loads the YouTube player)"><img src="assets/posters/BOOK-01.jpg" alt="" width="270" height="480" loading="lazy"><span class="play" aria-hidden="true"></span></button></div><figcaption>Find Any GD&amp;T Symbol Fast: How This Handbook Works</figcaption></figure>
+      <figure class="vid" data-air="2026-12-23T23:00:22Z" hidden><div class="player"><button type="button" data-yt="moznat2YdSw" aria-label="Play: Datums A-B-C: The Frame Order Is the Setup Order (loads the YouTube player)"><img src="assets/posters/PTP-04.jpg" alt="" width="270" height="480" loading="lazy"><span class="play" aria-hidden="true"></span></button></div><figcaption>Datums A-B-C: The Frame Order Is the Setup Order</figcaption></figure>
     </div>
     <p class="soon" hidden>New videos in this category are coming soon.</p>
   </section>
@@ -237,6 +239,7 @@ document.addEventListener('click', function (e) {
     <div class="vids">
       <figure class="vid" data-air="2026-12-11T23:00:13Z" hidden><div class="player"><button type="button" data-yt="BAqpmpPsIoo" aria-label="Play: Indicate the Fixed Jaw, Not the Moving One (3D) (loads the YouTube player)"><img src="assets/posters/SF-01.jpg" alt="" width="270" height="480" loading="lazy"><span class="play" aria-hidden="true"></span></button></div><figcaption>Indicate the Fixed Jaw, Not the Moving One (3D)</figcaption></figure>
       <figure class="vid" data-air="2026-12-18T23:00:25Z" hidden><div class="player"><button type="button" data-yt="xnJKYnVvHvU" aria-label="Play: Checking Flatness? Don&#x27;t Rest It on the Other Face (3D) (loads the YouTube player)"><img src="assets/posters/SF-02.jpg" alt="" width="270" height="480" loading="lazy"><span class="play" aria-hidden="true"></span></button></div><figcaption>Checking Flatness? Don&#x27;t Rest It on the Other Face (3D)</figcaption></figure>
+      <figure class="vid" data-air="2026-12-25T23:00:13Z" hidden><div class="player"><button type="button" data-yt="On63BR69HK4" aria-label="Play: Edge Finder Kicked? You&#x27;re Not at Zero Yet (3D) (loads the YouTube player)"><img src="assets/posters/SF-03.jpg" alt="" width="270" height="480" loading="lazy"><span class="play" aria-hidden="true"></span></button></div><figcaption>Edge Finder Kicked? You&#x27;re Not at Zero Yet (3D)</figcaption></figure>
     </div>
     <p class="soon" hidden>New videos in this category are coming soon.</p>
   </section>
@@ -246,6 +249,34 @@ document.addEventListener('click', function (e) {
     <p class="muted">A cartoon shop talk about inspection and CNC setups.</p>
     <div class="vids">
       <figure class="vid" data-air="2026-12-21T02:09:03Z" hidden><div class="player"><button type="button" data-yt="J3RLD1Fs4SU" aria-label="Play: How to Check Circular Runout: V-Blocks, One Full Turn (loads the YouTube player)"><img src="assets/posters/ST-09.jpg" alt="" width="270" height="480" loading="lazy"><span class="play" aria-hidden="true"></span></button></div><figcaption>How to Check Circular Runout: V-Blocks, One Full Turn</figcaption></figure>
+      <figure class="vid" data-air="2026-12-25T01:00:25Z" hidden><div class="player"><button type="button" data-yt="tiRthmD0vE4" aria-label="Play: Feed Hold Doesn&#x27;t Stop the Spindle: Touching Off Safely (loads the YouTube player)"><img src="assets/posters/ST-12.jpg" alt="" width="270" height="480" loading="lazy"><span class="play" aria-hidden="true"></span></button></div><figcaption>Feed Hold Doesn&#x27;t Stop the Spindle: Touching Off Safely</figcaption></figure>
+    </div>
+    <p class="soon" hidden>New videos in this category are coming soon.</p>
+  </section>
+
+  <section class="cat" aria-labelledby="instruments">
+    <h2 id="instruments"><span class="c-ir" aria-hidden="true"></span>Instrument Reading</h2>
+    <p class="muted">Read calipers, micrometers and gages, step by step.</p>
+    <div class="vids">
+      <figure class="vid" data-air="2026-12-23T14:48:24Z" hidden><div class="player"><button type="button" data-yt="PGx6KCTvCLI" aria-label="Play: Can You Read This Dial Caliper? Beam + Dial, Step by Step (3D) (loads the YouTube player)"><img src="assets/posters/IR-01.jpg" alt="" width="270" height="480" loading="lazy"><span class="play" aria-hidden="true"></span></button></div><figcaption>Can You Read This Dial Caliper? Beam + Dial, Step by Step (3D)</figcaption></figure>
+    </div>
+    <p class="soon" hidden>New videos in this category are coming soon.</p>
+  </section>
+
+  <section class="cat" aria-labelledby="footage">
+    <h2 id="footage"><span class="c-rf" aria-hidden="true"></span>Real Shop Footage</h2>
+    <p class="muted">Real CNC and inspection clips from the shop floor.</p>
+    <div class="vids">
+      <figure class="vid" data-air="2026-12-16T22:00:06Z" hidden><div class="player"><button type="button" data-yt="vA5ir5vMaDE" aria-label="Play: 5 Things Metal Machinists Won&#x27;t Expect in a Wood Shop (loads the YouTube player)"><img src="assets/posters/RF-02.jpg" alt="" width="270" height="480" loading="lazy"><span class="play" aria-hidden="true"></span></button></div><figcaption>5 Things Metal Machinists Won&#x27;t Expect in a Wood Shop</figcaption></figure>
+      <figure class="vid" data-air="2026-12-17T22:00:26Z" hidden><div class="player"><button type="button" data-yt="GFwK-F068tc" aria-label="Play: 78 Seconds With No Coolant, Then This (loads the YouTube player)"><img src="assets/posters/RF-04.jpg" alt="" width="270" height="480" loading="lazy"><span class="play" aria-hidden="true"></span></button></div><figcaption>78 Seconds With No Coolant, Then This</figcaption></figure>
+      <figure class="vid" data-air="2026-12-18T22:00:27Z" hidden><div class="player"><button type="button" data-yt="N9pwYvneAFI" aria-label="Play: How Design Engineers Think Parts Are Made (loads the YouTube player)"><img src="assets/posters/RF-10.jpg" alt="" width="270" height="480" loading="lazy"><span class="play" aria-hidden="true"></span></button></div><figcaption>How Design Engineers Think Parts Are Made</figcaption></figure>
+      <figure class="vid" data-air="2026-12-19T22:00:24Z" hidden><div class="player"><button type="button" data-yt="E__2l-s3kas" aria-label="Play: Why Isn&#x27;t This Corner Square? (loads the YouTube player)"><img src="assets/posters/RF-06.jpg" alt="" width="270" height="480" loading="lazy"><span class="play" aria-hidden="true"></span></button></div><figcaption>Why Isn&#x27;t This Corner Square?</figcaption></figure>
+      <figure class="vid" data-air="2026-12-20T22:00:29Z" hidden><div class="player"><button type="button" data-yt="_RbwARKz_fU" aria-label="Play: Can You Read This CNC Screen? (loads the YouTube player)"><img src="assets/posters/RF-05.jpg" alt="" width="270" height="480" loading="lazy"><span class="play" aria-hidden="true"></span></button></div><figcaption>Can You Read This CNC Screen?</figcaption></figure>
+      <figure class="vid" data-air="2026-12-21T22:00:15Z" hidden><div class="player"><button type="button" data-yt="cqrEdbTHoE8" aria-label="Play: What Shape Is This Lathe Cutting? (loads the YouTube player)"><img src="assets/posters/RF-07.jpg" alt="" width="270" height="480" loading="lazy"><span class="play" aria-hidden="true"></span></button></div><figcaption>What Shape Is This Lathe Cutting?</figcaption></figure>
+      <figure class="vid" data-air="2026-12-22T22:00:01Z" hidden><div class="player"><button type="button" data-yt="Ugbbx-JxUOY" aria-label="Play: What Does T0101 Do on a CNC Lathe? (loads the YouTube player)"><img src="assets/posters/RF-08.jpg" alt="" width="270" height="480" loading="lazy"><span class="play" aria-hidden="true"></span></button></div><figcaption>What Does T0101 Do on a CNC Lathe?</figcaption></figure>
+      <figure class="vid" data-air="2026-12-23T22:00:13Z" hidden><div class="player"><button type="button" data-yt="CvNrHCgWZ5I" aria-label="Play: G02 or G03? Ball vs Curve on a Lathe (loads the YouTube player)"><img src="assets/posters/RF-09.jpg" alt="" width="270" height="480" loading="lazy"><span class="play" aria-hidden="true"></span></button></div><figcaption>G02 or G03? Ball vs Curve on a Lathe</figcaption></figure>
+      <figure class="vid" data-air="2026-12-24T22:00:34Z" hidden><div class="player"><button type="button" data-yt="a4o_OTHQ2Ig" aria-label="Play: CNC in the Wood Environment: 18 Lines of G-Code (loads the YouTube player)"><img src="assets/posters/RF-03.jpg" alt="" width="270" height="480" loading="lazy"><span class="play" aria-hidden="true"></span></button></div><figcaption>CNC in the Wood Environment: 18 Lines of G-Code</figcaption></figure>
+      <figure class="vid" data-air="2026-12-25T22:00:17Z" hidden><div class="player"><button type="button" data-yt="sL7EqAWm5aE" aria-label="Play: What Shape Is This Pocket? Read the G-Code (loads the YouTube player)"><img src="assets/posters/RF-11.jpg" alt="" width="270" height="480" loading="lazy"><span class="play" aria-hidden="true"></span></button></div><figcaption>What Shape Is This Pocket? Read the G-Code</figcaption></figure>
     </div>
     <p class="soon" hidden>New videos in this category are coming soon.</p>
   </section>
