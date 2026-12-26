@@ -157,9 +157,9 @@
   .social a:hover { background: var(--gdt); }
   .social svg { width: 20px; height: 20px; fill: currentColor; }
 
-  :root { --cards: #FFD23F; --three: #19A7B8; --toon: #FF6B6B; --ir: #D6336C; --rp: #A0522D; --rf: #5A6878; --rc: #C0CA33; }
+  :root { --cards: #FFD23F; --three: #19A7B8; --toon: #FF6B6B; --ptp: #2D7FF9; --ir: #D6336C; --rp: #A0522D; --rf: #5A6878; --rc: #C0CA33; }
   .c-cards { background: var(--cards); color: var(--navy); } .c-3d { background: var(--three); color: var(--navy); }
-  .c-toon { background: var(--toon); color: var(--navy); } .c-ir { background: var(--ir); color: #fff; }
+  .c-toon { background: var(--toon); color: var(--navy); } .c-ptp { background: var(--ptp); color: #fff; } .c-ir { background: var(--ir); color: #fff; }
   .c-rp { background: var(--rp); color: #fff; } .c-rf { background: var(--rf); color: #fff; }
   .c-rc { background: var(--rc); color: var(--navy); }
   .top + h1 { margin-top: 18px; }
@@ -192,33 +192,17 @@ document.addEventListener('click', function (e) {
   <div class="top"><a class="brand" href="/"><img src="/assets/logo.png" alt="" width="40" height="40">Print to Part</a><nav class="topnav" aria-label="Site"><a href="/gdt/">GD&amp;T guides</a><a href="/book/">The book</a><a href="/videos.html">Videos</a></nav></div>
   <h1>Videos</h1>
   <p class="intro">Every short by category, each under 45 seconds. New ones are added every week.</p>
-  <ul class="chips cats" aria-label="Categories"><li class="c-gdt"><a href="#gdt">GD&amp;T</a></li><li class="c-setup"><a href="#setup">Machine Setup</a></li><li class="c-gcode"><a href="#gcode">G-Code</a></li><li class="c-cards"><a href="#cards">Shop Cards</a></li><li class="c-3d"><a href="#3d">Shop Floor 3D</a></li><li class="c-toon"><a href="#toon">Shop Talk Toon</a></li><li class="c-ir"><a href="#instruments">Instrument Reading</a></li><li class="c-rf"><a href="#footage">Real Shop Footage</a></li></ul>
+  <ul class="chips cats" aria-label="Categories"><li class="c-ptp"><a href="#ptp">Print to Part</a></li><li class="c-cards"><a href="#cards">Shop Cards</a></li><li class="c-3d"><a href="#3d">Shop Floor 3D</a></li><li class="c-toon"><a href="#toon">Shop Talk Toon</a></li><li class="c-ir"><a href="#instruments">Instrument Reading</a></li><li class="c-rf"><a href="#footage">Real Shop Footage</a></li></ul>
 
-  <section class="cat" aria-labelledby="gdt">
-    <h2 id="gdt"><span class="c-gdt" aria-hidden="true"></span>GD&amp;T</h2>
-    <p class="muted">Read the callout: what each symbol controls and how it is checked.</p>
+  <section class="cat" aria-labelledby="ptp">
+    <h2 id="ptp"><span class="c-ptp" aria-hidden="true"></span>Print to Part</h2>
+    <p class="muted">GD&amp;T, machine setup, G-code and CAM, one idea per short.</p>
     <div class="vids">
       <figure class="vid" data-air="2026-11-29T01:45:33Z" hidden><div class="player"><button type="button" data-yt="Ugs2i9soVoE" aria-label="Play: Flatness vs Parallelism: Not the Same Callout (loads the YouTube player)"><img src="assets/posters/PTP-01.jpg" alt="" width="270" height="480" loading="lazy"><span class="play" aria-hidden="true"></span></button></div><figcaption>Flatness vs Parallelism: Not the Same Callout</figcaption></figure>
       <figure class="vid" data-air="2026-12-03T23:00:03Z" hidden><div class="player"><button type="button" data-yt="8qtAOJDp6f4" aria-label="Play: Find Any GD&amp;T Symbol Fast: How This Handbook Works (loads the YouTube player)"><img src="assets/posters/BOOK-01.jpg" alt="" width="270" height="480" loading="lazy"><span class="play" aria-hidden="true"></span></button></div><figcaption>Find Any GD&amp;T Symbol Fast: How This Handbook Works</figcaption></figure>
-      <figure class="vid" data-air="2026-12-23T23:00:22Z" hidden><div class="player"><button type="button" data-yt="moznat2YdSw" aria-label="Play: Datums A-B-C: The Frame Order Is the Setup Order (loads the YouTube player)"><img src="assets/posters/PTP-04.jpg" alt="" width="270" height="480" loading="lazy"><span class="play" aria-hidden="true"></span></button></div><figcaption>Datums A-B-C: The Frame Order Is the Setup Order</figcaption></figure>
-    </div>
-    <p class="soon" hidden>New videos in this category are coming soon.</p>
-  </section>
-
-  <section class="cat" aria-labelledby="setup">
-    <h2 id="setup"><span class="c-setup" aria-hidden="true"></span>Machine Setup</h2>
-    <p class="muted">Indicating, zeroing and holding the part before the first cut.</p>
-    <div class="vids">
       <figure class="vid" data-air="2026-12-09T23:00:09Z" hidden><div class="player"><button type="button" data-yt="7lQHz0sDpco" aria-label="Play: Edge Finder Zero: Don&#x27;t Forget the Tip Radius (loads the YouTube player)"><img src="assets/posters/PTP-02.jpg" alt="" width="270" height="480" loading="lazy"><span class="play" aria-hidden="true"></span></button></div><figcaption>Edge Finder Zero: Don&#x27;t Forget the Tip Radius</figcaption></figure>
-    </div>
-    <p class="soon" hidden>New videos in this category are coming soon.</p>
-  </section>
-
-  <section class="cat" aria-labelledby="gcode">
-    <h2 id="gcode"><span class="c-gcode" aria-hidden="true"></span>G-Code</h2>
-    <p class="muted">The codes that move the machine, and the mistakes that crash it.</p>
-    <div class="vids">
       <figure class="vid" data-air="2026-12-16T23:00:07Z" hidden><div class="player"><button type="button" data-yt="k6LUR8Rg-HA" aria-label="Play: G90 vs G91: Same Line, Two Different Moves (loads the YouTube player)"><img src="assets/posters/PTP-03.jpg" alt="" width="270" height="480" loading="lazy"><span class="play" aria-hidden="true"></span></button></div><figcaption>G90 vs G91: Same Line, Two Different Moves</figcaption></figure>
+      <figure class="vid" data-air="2026-12-23T23:00:22Z" hidden><div class="player"><button type="button" data-yt="moznat2YdSw" aria-label="Play: Datums A-B-C: The Frame Order Is the Setup Order (loads the YouTube player)"><img src="assets/posters/PTP-04.jpg" alt="" width="270" height="480" loading="lazy"><span class="play" aria-hidden="true"></span></button></div><figcaption>Datums A-B-C: The Frame Order Is the Setup Order</figcaption></figure>
     </div>
     <p class="soon" hidden>New videos in this category are coming soon.</p>
   </section>
