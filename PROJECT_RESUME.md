@@ -1,8 +1,8 @@
 # print-to-part-site resume
 
-Next action: on 2026-12-27, compare Amazon clicks by page (Meta Events Manager, `AmazonClick`) and trim what brings none; weekly Videos rebuild (print-to-part T4) next on 2026-12-28 (12-21 done, 3f5ee0e).
+Next action: weekly Videos rebuild (print-to-part T4) on 2027-01-04 (12-28 done, 6349215). Amazon clicks: look again about 2027-01-28.
 
-Last update: 2026-12-26 08:47 New York, Claude Code (PC): Videos page series bins and colors (print-to-part D-161), rebuilt with 24 videos. Earlier, 2026-12-19 19:06 New York, Claude Code (PC), wrap: /book/ keeps the colored Kindle/Paperback/Hardcover buttons, every other page the one "Get the book on Amazon" button (print-to-part D-150; commit 6043a21 says D-149, a number another session had taken). Earlier, 2026-12-19 19:00 New York, Claude Code (PC): book sales push (print-to-part D-148): social tiles under the home book box; guides get a book strip after "The short answer"; Book page trimmed to one buy button; phone buy bar. Earlier: 2026-12-19 18:51 New York, Claude Code (PC): home page redesigned to sell the book (print-to-part D-147): top bar, book hero with one "Get the book on Amazon" button, three path tiles, guide titles only, social icons in the footer; every page is light only (dark mode removed). The generators copy index.html's <style> and footer, so home-only CSS stays scoped (.hero, .paths, .list, .vidbox, .social). Before that, 18:41: Meta Pixel on every page (D-146).
+Last update: 2026-12-28 12:10 New York, Claude Code (PC): Amazon click check, no page changed; tracking works on the home, Book and guide pages. Numbers are in the private `print-to-part` repo (T21). Earlier, 2026-12-26 08:47 New York, Claude Code (PC): Videos page series bins and colors (print-to-part D-161), rebuilt with 24 videos. Earlier, 2026-12-19 19:06 New York, Claude Code (PC), wrap: /book/ keeps the colored Kindle/Paperback/Hardcover buttons, every other page the one "Get the book on Amazon" button (print-to-part D-150; commit 6043a21 says D-149, a number another session had taken). Earlier, 2026-12-19 19:00 New York, Claude Code (PC): book sales push (print-to-part D-148): social tiles under the home book box; guides get a book strip after "The short answer"; Book page trimmed to one buy button; phone buy bar. Earlier: 2026-12-19 18:51 New York, Claude Code (PC): home page redesigned to sell the book (print-to-part D-147): top bar, book hero with one "Get the book on Amazon" button, three path tiles, guide titles only, social icons in the footer; every page is light only (dark mode removed). The generators copy index.html's <style> and footer, so home-only CSS stays scoped (.hero, .paths, .list, .vidbox, .social). Before that, 18:41: Meta Pixel on every page (D-146).
 
 ## Status
 - Live at https://printtopart.net (GitHub Pages from `main`, HTTPS enforced).
@@ -10,7 +10,7 @@ Last update: 2026-12-26 08:47 New York, Claude Code (PC): Videos page series bin
 - Last site change: 2026-12-26, Videos page bins = one per series, each its own color (print-to-part D-161): Print to Part (GD&T, Setup, G-Code, CAM merged), Shop Cards, Shop Floor 3D, Shop Talk Toon (coral, was Setup's orange), Instrument Reading, Real Shop Footage; Read the Print and Read the Code show once public. 24 videos (25e669a).
 
 ## Open tasks
-- 2026-12-27: compare `AmazonClick` by page in Meta Events Manager; cut or improve pages that bring no clicks (D-148).
+- About 2027-01-28: read `AmazonClick` against page views again (D-148). By page it needs another source, because Meta strips the page path and the event parameters. Too early to cut any page.
 - When the book has real Amazon reviews: show the star rating near the buy button (never invented quotes).
 - Weekly Videos page rebuild: built in the private `print-to-part` repo (`06-publish/make_videos_page.py`), pushed here. Owned by print-to-part's T4.
 
